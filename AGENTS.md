@@ -3,7 +3,7 @@
 ## Finalidade e localização
 
 - Projeto: **ProjetoBI**, iniciativa de estudo e prática de Business Intelligence.
-- Diretório raiz: `D:\Codex\ProjetoBI`.
+- Diretório desta worktree: `D:\Codex\ProjetoBI-v0.2`, branch `projeto-bi-v0.2`. Confirme a raiz e a branch antes de operar; `D:\Codex\ProjetoBI` permanece congelado e não deve ser alterado.
 - O domínio planejado é uma empresa fictícia do segmento de informática. Não invente requisitos de negócio que ainda não foram definidos.
 - O banco operacional deve representar um ecossistema empresarial coerente e não apenas as necessidades imediatas do dashboard. Campos administrativos e operacionais realistas podem fazer parte do banco, mesmo quando não forem usados na análise.
 
@@ -36,15 +36,19 @@
 
 ## Delegação, revisão e encerramento
 
-- O agente principal permanece responsável pelo resultado. Delegue somente quando houver benefício concreto em investigação independente, revisão crítica ou análise arquitetural; tarefas pequenas não exigem subagentes.
-- Considere primeiro o planner para diagnóstico incerto e o reviewer para revisão independente de mudanças com risco. Use architect somente para decisões estruturais reais e implementer para escopos compreendidos e delimitados. Não imponha uma sequência fixa nem paralelismo desnecessário.
+- O agente principal usa GPT-6.1 Sol com raciocínio `low` como padrão e responde pelo entendimento do pedido, planejamento integrado, decisões arquiteturais, integração e avaliação final. Em tarefas complexas, comunique quando um esforço maior de raciocínio for necessário; não presuma equivalência entre modelos e níveis de raciocínio.
+- Delegue seletivamente aos subagentes Luna quando houver benefício concreto. Tarefas pequenas não exigem subagentes. Não imponha sequência fixa, revisão automática ou paralelismo desnecessário; mantenha no máximo dois subagentes simultâneos, normalmente um executor.
+- Use `explorer` (Luna `high`) para investigar arquivos, dependências, contratos e comportamentos; ele entrega evidências e incertezas para o principal planejar. Use `implementer` (Luna `medium`) para toda implementação delegada e delimitada. Use `reviewer` (Luna `high`) como apoio independente em mudanças com risco; seu parecer não substitui a avaliação final do principal. Não há papéis separados de planner ou architect.
+- Cada delegação deve informar objetivo, escopo, arquivos permitidos, restrições, critérios de conclusão e validações esperadas. Não execute mutações concorrentes nos mesmos arquivos. Preserve alterações de outros trabalhos e não delegue novamente a outros subagentes sem instrução expressa do principal.
+- Retorne evidências concisas, arquivos/locais relevantes, validações executadas e limitações. Reutilize resultados já obtidos; não repita investigações sem uma dúvida concreta. O principal confere o diff, os critérios de conclusão e os pontos críticos sem refazer toda a execução.
+- As permissões efetivas seguem a sessão principal; configurações dos especialistas não devem ser tratadas como isolamento de segurança. Explorer e reviewer não editam arquivos. Nenhum papel recebe autorização adicional de banco, Git ou publicação pela delegação.
 - Priorize revisão de persistência, estoque, pedidos, pagamentos, migrations, integridade e cálculos monetários. Registre achados concretos com arquivo, evidência, impacto e recomendação.
 - Valide proporcionalmente ao escopo. Mudanças apenas documentais ou de configuração não exigem a suíte completa; nunca declare uma verificação que não foi executada.
 - Ao concluir, resuma mudanças, verificações, limitações e commit quando autorizado. Todos os subagentes seguem este arquivo; poder editar arquivos não autoriza acesso ou alteração ao banco de dados.
 
 ## Git e credenciais
 
-- Use commits locais pequenos e mensagens no padrão Conventional Commits.
+- Use commits locais pequenos no padrão Conventional Commits, com título descritivo e corpo, quando houver, em PT-BR.
 - Não configure um remoto nem faça push automaticamente. Só publique alterações quando o usuário solicitar explicitamente.
 - Nunca versionar senhas, tokens, chaves, arquivos `.env` reais, connection strings com credenciais ou outros segredos. Use `.env.example` apenas com nomes de variáveis e valores vazios ou fictícios explicitamente seguros.
 - Antes de commitar, confira o conteúdo staged e o `git status` para garantir que não há credenciais ou arquivos locais indevidos.

@@ -318,7 +318,7 @@ Parte do trabalho documental e exploratório de M6 pode ocorrer em paralelo a M2
 
 ## 11. Uso de subagentes
 
-O agente principal mantém responsabilidade exclusiva por decisões integradas, estado Git, gates e resultados finais.
+O agente principal (GPT-6.1 Sol, raciocínio `low` como padrão) mantém responsabilidade exclusiva por planejamento integrado, decisões arquiteturais, estado Git, gates e avaliação final. Os subagentes Luna apoiam com investigação (`explorer`, `high`), implementação delimitada (`implementer`, `medium`) e revisão independente conforme o risco (`reviewer`, `high`). Não há papéis separados de planner ou architect nem sequência obrigatória de especialistas.
 
 Delegar atividades independentes quando houver ganho real:
 
@@ -331,7 +331,7 @@ Não executar múltiplas mutações concorrentes sobre os mesmos arquivos.
 
 Não permitir duas cargas PostgreSQL simultâneas.
 
-Subagentes devem entregar diagnóstico, testes propostos e alterações delimitadas. O principal integra e valida.
+Cada delegação define objetivo, arquivos permitidos, restrições, critérios de conclusão e validações. Subagentes entregam evidências concisas, alterações delimitadas quando autorizadas, verificações executadas e limitações. Não repetem investigações sem motivo concreto nem delegam a outros agentes sem instrução expressa do principal. O principal integra e valida os pontos críticos; o parecer do reviewer não substitui sua avaliação final. O limite é de dois subagentes simultâneos, normalmente um executor.
 
 Usar apenas subagentes disponíveis e compatíveis com `AGENTS.md` e `.codex/`.
 
