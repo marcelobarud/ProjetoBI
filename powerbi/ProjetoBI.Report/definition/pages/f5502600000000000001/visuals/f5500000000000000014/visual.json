@@ -4,10 +4,10 @@
   "position": {
     "x": 1434,
     "y": 128,
-    "z": 1000,
-    "width": 450,
+    "z": 4000,
     "height": 136,
-    "tabOrder": 7
+    "width": 450,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Percentual de devoluções comerciais",
               "field": {
                 "Measure": {
-                  "Property": "Percentual de Devoluções Comerciais",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Percentual de Devoluções Comerciais"
                 }
               },
+              "queryRef": "_Medidas.Percentual de Devoluções Comerciais",
               "nativeQueryRef": "Percentual de Devoluções Comerciais",
-              "format": "0.00%;-0.00%;0.00%",
-              "queryRef": "_Medidas.Percentual de Devoluções Comerciais"
+              "active": true,
+              "displayName": "Percentual de devoluções comerciais",
+              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Valor comercial devolvido pela data do pedido dividido pela receita de produtos concluídos antes das devoluções, no contexto da coorte comercial.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

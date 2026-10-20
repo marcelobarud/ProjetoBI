@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3000000000000000001",
   "position": {
-    "width": 450,
-    "height": 136,
+    "x": 36,
     "y": 128,
-    "tabOrder": 4,
     "z": 1000,
-    "x": 36
+    "height": 136,
+    "width": 450,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Total de pedidos",
               "field": {
                 "Measure": {
-                  "Property": "Total de Pedidos",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Total de Pedidos"
                 }
               },
+              "queryRef": "_Medidas.Total de Pedidos",
               "nativeQueryRef": "Total de Pedidos",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Total de Pedidos"
+              "active": true,
+              "displayName": "Total de pedidos",
+              "format": "#,##0"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Contagem distinta de todos os pedidos no contexto, incluindo confirmed.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

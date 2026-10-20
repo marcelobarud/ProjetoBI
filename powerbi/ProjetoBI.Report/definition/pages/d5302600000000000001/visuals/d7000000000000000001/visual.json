@@ -1,54 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "d7000000000000000001",
+  "position": {
+    "x": 546,
+    "y": 30,
+    "z": 8000,
+    "height": 56,
+    "width": 1090,
+    "tabOrder": 11000
+  },
   "visual": {
     "visualType": "pageNavigator",
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Navegação entre Visão Executiva, Análise Comercial, Produtos e Categorias, Custos e Margens e Devoluções. A página ativa fica destacada em azul.'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
     "objects": {
       "fill": [
         {
-          "selector": {
-            "id": "default"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -75,12 +40,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "default"
           }
         },
         {
-          "selector": {
-            "id": "hover"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -107,12 +72,12 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "hover"
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "show": {
               "expr": {
@@ -139,6 +104,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         }
       ],
@@ -191,9 +159,45 @@
       ],
       "text": [
         {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#142238'"
+                    }
+                  }
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          },
           "selector": {
             "id": "default"
-          },
+          }
+        },
+        {
           "properties": {
             "fontColor": {
               "solid": {
@@ -227,51 +231,12 @@
                 }
               }
             }
-          }
-        },
-        {
+          },
           "selector": {
             "id": "hover"
-          },
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#142238'"
-                    }
-                  }
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            }
           }
         },
         {
-          "selector": {
-            "id": "selected"
-          },
           "properties": {
             "fontColor": {
               "solid": {
@@ -305,6 +270,9 @@
                 }
               }
             }
+          },
+          "selector": {
+            "id": "selected"
           }
         }
       ],
@@ -348,15 +316,47 @@
           }
         }
       ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Navegação entre Visão Executiva, Análise Comercial, Produtos e Categorias, Custos e Margens e Devoluções. A página ativa fica destacada em azul.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
-  },
-  "name": "d7000000000000000001",
-  "position": {
-    "x": 546,
-    "y": 30,
-    "z": 1000,
-    "width": 1090,
-    "height": 56,
-    "tabOrder": 13
   }
 }

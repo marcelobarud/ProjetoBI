@@ -4,10 +4,10 @@
   "position": {
     "x": 968,
     "y": 128,
-    "z": 1000,
-    "width": 450,
+    "z": 3000,
     "height": 136,
-    "tabOrder": 7
+    "width": 450,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Perda non-sellable",
               "field": {
                 "Measure": {
-                  "Property": "Perda Non-Sellable — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Perda Non-Sellable — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido",
               "nativeQueryRef": "Perda Non-Sellable — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido"
+              "active": true,
+              "displayName": "Perda non-sellable",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Perda de itens non-sellable atribuída à coorte do pedido. Já está incluída no COGS ajustado e não deve ser subtraída novamente.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

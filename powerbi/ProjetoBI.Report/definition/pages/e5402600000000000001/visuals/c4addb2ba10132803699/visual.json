@@ -4,7 +4,7 @@
   "position": {
     "x": 36,
     "y": 36,
-    "z": 1001,
+    "z": 13000,
     "height": 48,
     "width": 48,
     "tabOrder": 0
@@ -46,7 +46,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "general": [
         {
@@ -61,6 +60,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

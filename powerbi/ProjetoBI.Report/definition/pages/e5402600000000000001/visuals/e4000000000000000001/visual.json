@@ -4,10 +4,10 @@
   "position": {
     "x": 36,
     "y": 304,
-    "z": 1000,
-    "width": 450,
+    "z": 6000,
     "height": 112,
-    "tabOrder": 12
+    "width": 450,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "COGS original — pedidos concluídos",
               "field": {
                 "Measure": {
-                  "Property": "COGS Original Concluído — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "COGS Original Concluído — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.COGS Original Concluído — Data do Pedido",
               "nativeQueryRef": "COGS Original Concluído — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.COGS Original Concluído — Data do Pedido"
+              "active": true,
+              "displayName": "COGS original — pedidos concluídos",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Custo original somente dos pedidos concluídos, por coorte da data do pedido.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

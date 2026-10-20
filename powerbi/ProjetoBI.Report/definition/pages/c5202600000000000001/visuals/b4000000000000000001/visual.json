@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b4000000000000000001",
   "position": {
-    "width": 912,
-    "height": 320,
+    "x": 36,
     "y": 396,
-    "tabOrder": 12,
-    "z": 1000,
-    "x": 36
+    "z": 9000,
+    "height": 320,
+    "width": 912,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "lineChart",
@@ -36,30 +36,28 @@
         "Y": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Receita antes de devoluções",
               "field": {
                 "Measure": {
-                  "Property": "Receita Líquida de Produtos — Antes de Devoluções",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Receita Líquida de Produtos — Antes de Devoluções"
                 }
               },
+              "queryRef": "_Medidas.Receita Líquida de Produtos — Antes de Devoluções",
               "nativeQueryRef": "Receita Líquida de Produtos — Antes de Devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Receita Líquida de Produtos — Antes de Devoluções"
+              "active": true,
+              "displayName": "Receita antes de devoluções",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
       },
       "sortDefinition": {
-        "isDefaultSort": true,
         "sort": [
           {
-            "direction": "Ascending",
             "field": {
               "Column": {
                 "Expression": {
@@ -69,74 +67,13 @@
                 },
                 "Property": "AnoMes"
               }
-            }
+            },
+            "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita comercial mensal (R$ milhões)'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita comercial antes de devoluções, por mês do pedido; eixo em milhões.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -239,6 +176,82 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita comercial mensal (R$ milhões)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita comercial antes de devoluções, por mês do pedido; eixo em milhões.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

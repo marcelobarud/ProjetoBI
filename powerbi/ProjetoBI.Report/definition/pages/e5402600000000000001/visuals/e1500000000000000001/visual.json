@@ -5,9 +5,9 @@
     "x": 36,
     "y": 272,
     "z": 1000,
-    "width": 1848,
     "height": 31,
-    "tabOrder": 11
+    "width": 1848,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "textbox",

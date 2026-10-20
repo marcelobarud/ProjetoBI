@@ -7,7 +7,7 @@
     "z": 1000,
     "height": 136,
     "width": 450,
-    "tabOrder": 5
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Indicador de lucro bruto analítico.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

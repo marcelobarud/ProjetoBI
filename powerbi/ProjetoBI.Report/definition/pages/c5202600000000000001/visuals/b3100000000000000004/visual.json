@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3100000000000000004",
   "position": {
-    "width": 450,
-    "height": 100,
+    "x": 1434,
     "y": 280,
-    "tabOrder": 11,
-    "z": 1000,
-    "x": 1434
+    "z": 8000,
+    "height": 100,
+    "width": 450,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Cancelamento / total de pedidos",
               "field": {
                 "Measure": {
-                  "Property": "Taxa de Cancelamento",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Taxa de Cancelamento"
                 }
               },
+              "queryRef": "_Medidas.Taxa de Cancelamento",
               "nativeQueryRef": "Taxa de Cancelamento",
-              "format": "0.00%;-0.00%;0.00%",
-              "queryRef": "_Medidas.Taxa de Cancelamento"
+              "active": true,
+              "displayName": "Cancelamento / total de pedidos",
+              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Pedidos cancelados divididos pelo total de pedidos no contexto.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

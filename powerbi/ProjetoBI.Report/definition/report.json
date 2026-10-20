@@ -33,6 +33,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -55,6 +68,11 @@
           "name": "InfoTech_Intelligence___Light_537872542319678.json",
           "path": "InfoTech_Intelligence___Light_537872542319678.json",
           "type": "CustomTheme"
+        },
+        {
+          "name": "infotech-executiva-background-v02.png",
+          "path": "infotech-executiva-background-v02.png",
+          "type": "Image"
         },
         {
           "name": "infotech-monogram6402263922348279.svg",

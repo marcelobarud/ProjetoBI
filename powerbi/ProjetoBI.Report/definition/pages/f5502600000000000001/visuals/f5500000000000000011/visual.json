@@ -5,9 +5,9 @@
     "x": 36,
     "y": 128,
     "z": 1000,
-    "width": 450,
     "height": 136,
-    "tabOrder": 7
+    "width": 450,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Devoluções comerciais",
               "field": {
                 "Measure": {
-                  "Property": "Valor Comercial Devolvido — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Valor Comercial Devolvido — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido",
               "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido"
+              "active": true,
+              "displayName": "Devoluções comerciais",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Valor comercial de devoluções atribuídas à coorte da data do pedido. Não equivale ao reembolso efetivo.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

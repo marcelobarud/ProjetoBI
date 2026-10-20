@@ -4,10 +4,10 @@
   "position": {
     "x": 972,
     "y": 612,
-    "z": 1000,
-    "width": 912,
+    "z": 8000,
     "height": 432,
-    "tabOrder": 14
+    "width": 912,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -33,27 +33,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "active": true,
-              "displayName": "Valor comercial devolvido",
-              "field": {
-                "Measure": {
-                  "Property": "Valor Comercial Devolvido — Data do Pedido",
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  }
-                }
-              },
-              "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -73,6 +52,27 @@
               "displayName": "Nome do produto"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Valor Comercial Devolvido — Data do Pedido"
+                }
+              },
+              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido",
+              "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
+              "active": true,
+              "displayName": "Valor comercial devolvido",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -80,12 +80,12 @@
           {
             "field": {
               "Measure": {
-                "Property": "Valor Comercial Devolvido — Data do Pedido",
                 "Expression": {
                   "SourceRef": {
                     "Entity": "_Medidas"
                   }
-                }
+                },
+                "Property": "Valor Comercial Devolvido — Data do Pedido"
               }
             },
             "direction": "Descending"
@@ -94,69 +94,6 @@
         "isDefaultSort": true
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top 5 produtos por valor comercial devolvido (R$)'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top 5 real de produtos por valor comercial devolvido na coorte do pedido, ordenado em ordem decrescente por SKU. O nome completo aparece no tooltip.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -225,7 +162,83 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 5 produtos por valor comercial devolvido (R$)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 5 real de produtos por valor comercial devolvido na coorte do pedido, ordenado em ordem decrescente por SKU. O nome completo aparece no tooltip.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

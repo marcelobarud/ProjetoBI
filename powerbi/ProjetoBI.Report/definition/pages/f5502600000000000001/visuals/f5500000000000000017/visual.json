@@ -4,10 +4,10 @@
   "position": {
     "x": 36,
     "y": 612,
-    "z": 1000,
-    "width": 912,
+    "z": 7000,
     "height": 432,
-    "tabOrder": 13
+    "width": 912,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -36,21 +36,21 @@
         "Y": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Valor comercial devolvido",
               "field": {
                 "Measure": {
-                  "Property": "Valor Comercial Devolvido — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Valor Comercial Devolvido — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido",
               "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido"
+              "active": true,
+              "displayName": "Valor comercial devolvido",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -60,12 +60,12 @@
           {
             "field": {
               "Measure": {
-                "Property": "Valor Comercial Devolvido — Data do Pedido",
                 "Expression": {
                   "SourceRef": {
                     "Entity": "_Medidas"
                   }
-                }
+                },
+                "Property": "Valor Comercial Devolvido — Data do Pedido"
               }
             },
             "direction": "Descending"
@@ -74,69 +74,6 @@
         "isDefaultSort": true
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Valor devolvido por categoria (R$) — coorte do pedido'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Ranking de categorias por valor comercial devolvido na coorte da data do pedido, em barras horizontais decrescentes.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -205,6 +142,82 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor devolvido por categoria (R$) — coorte do pedido'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ranking de categorias por valor comercial devolvido na coorte da data do pedido, em barras horizontais decrescentes.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3000000000000000003",
   "position": {
-    "width": 450,
-    "height": 136,
+    "x": 968,
     "y": 128,
-    "tabOrder": 6,
-    "z": 1000,
-    "x": 968
+    "z": 3000,
+    "height": 136,
+    "width": 450,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Receita antes de devoluções",
               "field": {
                 "Measure": {
-                  "Property": "Receita Líquida de Produtos — Antes de Devoluções",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Receita Líquida de Produtos — Antes de Devoluções"
                 }
               },
+              "queryRef": "_Medidas.Receita Líquida de Produtos — Antes de Devoluções",
               "nativeQueryRef": "Receita Líquida de Produtos — Antes de Devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Receita Líquida de Produtos — Antes de Devoluções"
+              "active": true,
+              "displayName": "Receita antes de devoluções",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Produtos de pedidos completed menos descontos; exclui frete e não deduz devoluções.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 796,
     "y": 16,
-    "z": 5010,
-    "width": 450,
+    "z": 2000,
     "height": 80,
-    "tabOrder": 4
+    "width": 450,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "slicer",
@@ -137,12 +137,12 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "InfoTech.Canal",
-      "filterChanges": true,
-      "fieldChanges": true
-    }
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
   },
   "parentGroupName": "f5412600000000000001"
 }

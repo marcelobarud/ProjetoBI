@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3100000000000000001",
   "position": {
-    "width": 450,
-    "height": 100,
+    "x": 36,
     "y": 280,
-    "tabOrder": 8,
-    "z": 1000,
-    "x": 36
+    "z": 5000,
+    "height": 100,
+    "width": 450,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Pedidos cancelados",
               "field": {
                 "Measure": {
-                  "Property": "Pedidos Cancelados",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Pedidos Cancelados"
                 }
               },
+              "queryRef": "_Medidas.Pedidos Cancelados",
               "nativeQueryRef": "Pedidos Cancelados",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Pedidos Cancelados"
+              "active": true,
+              "displayName": "Pedidos cancelados",
+              "format": "#,##0"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Pedidos cancelled, distintos de confirmed.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

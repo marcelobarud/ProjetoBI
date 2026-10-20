@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "e2000000000000000001",
   "position": {
     "x": 12,
     "y": 8,
-    "z": 5010,
-    "width": 760,
+    "z": 1000,
     "height": 112,
-    "tabOrder": 3
+    "width": 760,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "slicer",
@@ -178,12 +178,12 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "syncGroup": {
       "groupName": "InfoTech.PeriodoComercial",
-      "filterChanges": true,
-      "fieldChanges": true
-    }
+      "fieldChanges": true,
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
   },
   "parentGroupName": "f5412600000000000001"
 }

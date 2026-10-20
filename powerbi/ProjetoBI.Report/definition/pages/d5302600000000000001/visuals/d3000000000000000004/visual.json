@@ -4,10 +4,10 @@
   "position": {
     "x": 1434,
     "y": 128,
-    "z": 1000,
-    "width": 450,
+    "z": 4000,
     "height": 136,
-    "tabOrder": 9
+    "width": 450,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Margem bruta",
               "field": {
                 "Measure": {
-                  "Property": "Margem Bruta Analítica",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Margem Bruta Analítica"
                 }
               },
+              "queryRef": "_Medidas.Margem Bruta Analítica",
               "nativeQueryRef": "Margem Bruta Analítica",
-              "format": "0.00%;-0.00%;0.00%",
-              "queryRef": "_Medidas.Margem Bruta Analítica"
+              "active": true,
+              "displayName": "Margem bruta",
+              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Lucro bruto dividido pela receita após devoluções no contexto agregado.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

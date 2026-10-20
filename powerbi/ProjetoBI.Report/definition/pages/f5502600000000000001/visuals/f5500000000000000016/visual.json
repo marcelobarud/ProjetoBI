@@ -4,10 +4,10 @@
   "position": {
     "x": 36,
     "y": 320,
-    "z": 1000,
-    "width": 1848,
+    "z": 6000,
     "height": 270,
-    "tabOrder": 12
+    "width": 1848,
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "lineChart",
@@ -36,89 +36,26 @@
         "Y": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Valor comercial devolvido",
               "field": {
                 "Measure": {
-                  "Property": "Valor Comercial Devolvido — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Valor Comercial Devolvido — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido",
               "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido"
+              "active": true,
+              "displayName": "Valor comercial devolvido",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Devoluções comerciais por mês do pedido (R$ mil)'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Valor comercial devolvido por mês da coorte do pedido, em milhares de reais, usando DimCalendario AnoMes em ordem AnoMesOrdem e filtro de período comercial.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -207,6 +144,82 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Devoluções comerciais por mês do pedido (R$ mil)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor comercial devolvido por mês da coorte do pedido, em milhares de reais, usando DimCalendario AnoMes em ordem AnoMesOrdem e filtro de período comercial.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

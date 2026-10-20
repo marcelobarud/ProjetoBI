@@ -4,10 +4,10 @@
   "position": {
     "x": 502,
     "y": 128,
-    "z": 1000,
-    "width": 450,
+    "z": 3000,
     "height": 136,
-    "tabOrder": 8
+    "width": 450,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "COGS ajustado",
               "field": {
                 "Measure": {
-                  "Property": "COGS Analítico Ajustado",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "COGS Analítico Ajustado"
                 }
               },
+              "queryRef": "_Medidas.COGS Analítico Ajustado",
               "nativeQueryRef": "COGS Analítico Ajustado",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.COGS Analítico Ajustado"
+              "active": true,
+              "displayName": "COGS ajustado",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Custo original dos pedidos concluídos menos a reversão sellable, pela coorte do pedido.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 502,
     "y": 304,
-    "z": 1000,
-    "width": 450,
+    "z": 7000,
     "height": 112,
-    "tabOrder": 13
+    "width": 450,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "− Reversão sellable",
               "field": {
                 "Measure": {
-                  "Property": "Reversão COGS Sellable — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Reversão COGS Sellable — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Reversão COGS Sellable — Data do Pedido",
               "nativeQueryRef": "Reversão COGS Sellable — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Reversão COGS Sellable — Data do Pedido"
+              "active": true,
+              "displayName": "− Reversão sellable",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Reversão de custo somente dos itens recebidos em condição sellable, pela coorte do pedido; componente subtraído do COGS original.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

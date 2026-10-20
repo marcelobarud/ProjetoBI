@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b4000000000000000002",
   "position": {
-    "width": 912,
-    "height": 320,
+    "x": 972,
     "y": 396,
-    "tabOrder": 13,
-    "z": 1000,
-    "x": 972
+    "z": 10000,
+    "height": 320,
+    "width": 912,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "lineChart",
@@ -36,47 +36,45 @@
         "Y": {
           "projections": [
             {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total de Pedidos"
+                }
+              },
+              "queryRef": "_Medidas.Total de Pedidos",
+              "nativeQueryRef": "Total de Pedidos",
               "active": true,
               "displayName": "Todos os pedidos",
-              "field": {
-                "Measure": {
-                  "Property": "Total de Pedidos",
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  }
-                }
-              },
-              "nativeQueryRef": "Total de Pedidos",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Total de Pedidos"
+              "format": "#,##0"
             },
             {
-              "active": true,
-              "displayName": "Concluídos",
               "field": {
                 "Measure": {
-                  "Property": "Pedidos Concluídos",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Pedidos Concluídos"
                 }
               },
+              "queryRef": "_Medidas.Pedidos Concluídos",
               "nativeQueryRef": "Pedidos Concluídos",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Pedidos Concluídos"
+              "active": true,
+              "displayName": "Concluídos",
+              "format": "#,##0"
             }
           ]
         }
       },
       "sortDefinition": {
-        "isDefaultSort": true,
         "sort": [
           {
-            "direction": "Ascending",
             "field": {
               "Column": {
                 "Expression": {
@@ -86,74 +84,13 @@
                 },
                 "Property": "AnoMes"
               }
-            }
+            },
+            "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Volume mensal de pedidos'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Pedidos totais e concluídos por mês do pedido; escala inteira separada da receita.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -249,6 +186,82 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Volume mensal de pedidos'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pedidos totais e concluídos por mês do pedido; escala inteira separada da receita.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

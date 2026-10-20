@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a2000000000000000001",
   "position": {
-    "z": 5010,
+    "x": 12,
     "y": 8,
-    "tabOrder": 3,
+    "z": 3000,
     "height": 112,
     "width": 760,
-    "x": 12
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "slicer",
@@ -28,8 +28,8 @@
               },
               "queryRef": "DimCalendario.Data",
               "nativeQueryRef": "Data",
-              "displayName": "Data comercial",
-              "active": true
+              "active": true,
+              "displayName": "Data comercial"
             }
           ]
         }
@@ -178,12 +178,12 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "syncGroup": {
+      "groupName": "InfoTech.PeriodoComercial",
       "fieldChanges": true,
-      "filterChanges": true,
-      "groupName": "InfoTech.PeriodoComercial"
-    }
+      "filterChanges": true
+    },
+    "drillFilterOtherVisuals": true
   },
   "parentGroupName": "f5422600000000000001"
 }

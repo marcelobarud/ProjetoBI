@@ -4,10 +4,10 @@
   "position": {
     "x": 36,
     "y": 284,
-    "z": 1000,
-    "width": 912,
+    "z": 5000,
     "height": 340,
-    "tabOrder": 10
+    "width": 912,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -33,27 +33,6 @@
             }
           ]
         },
-        "Y": {
-          "projections": [
-            {
-              "active": true,
-              "displayName": "Receita após devoluções",
-              "field": {
-                "Measure": {
-                  "Property": "Receita Analítica Após Devoluções",
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  }
-                }
-              },
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Receita Analítica Após Devoluções"
-            }
-          ]
-        },
         "Tooltips": {
           "projections": [
             {
@@ -73,89 +52,110 @@
               "displayName": "Produto"
             },
             {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Unidades Pedidas"
+                }
+              },
+              "queryRef": "_Medidas.Unidades Pedidas",
+              "nativeQueryRef": "Unidades Pedidas",
               "active": true,
               "displayName": "Unidades pedidas",
+              "format": "#,##0"
+            },
+            {
               "field": {
                 "Measure": {
-                  "Property": "Unidades Pedidas",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Total de Linhas de Itens"
                 }
               },
-              "nativeQueryRef": "Unidades Pedidas",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Unidades Pedidas"
-            },
-            {
+              "queryRef": "_Medidas.Total de Linhas de Itens",
+              "nativeQueryRef": "Total de Linhas de Itens",
               "active": true,
               "displayName": "Linhas de itens",
+              "format": "#,##0"
+            },
+            {
               "field": {
                 "Measure": {
-                  "Property": "Total de Linhas de Itens",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Pedidos Distintos com Itens no Contexto"
                 }
               },
-              "nativeQueryRef": "Total de Linhas de Itens",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Total de Linhas de Itens"
-            },
-            {
+              "queryRef": "_Medidas.Pedidos Distintos com Itens no Contexto",
+              "nativeQueryRef": "Pedidos Distintos com Itens no Contexto",
               "active": true,
               "displayName": "Pedidos com itens",
+              "format": "#,##0"
+            },
+            {
               "field": {
                 "Measure": {
-                  "Property": "Pedidos Distintos com Itens no Contexto",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Lucro Bruto Analítico"
                 }
               },
-              "nativeQueryRef": "Pedidos Distintos com Itens no Contexto",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Pedidos Distintos com Itens no Contexto"
-            },
-            {
+              "queryRef": "_Medidas.Lucro Bruto Analítico",
+              "nativeQueryRef": "Lucro Bruto Analítico",
               "active": true,
               "displayName": "Lucro bruto",
-              "field": {
-                "Measure": {
-                  "Property": "Lucro Bruto Analítico",
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  }
-                }
-              },
-              "nativeQueryRef": "Lucro Bruto Analítico",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Lucro Bruto Analítico"
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
-              "active": true,
-              "displayName": "Margem bruta",
               "field": {
                 "Measure": {
-                  "Property": "Margem Bruta Analítica",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Margem Bruta Analítica"
                 }
               },
+              "queryRef": "_Medidas.Margem Bruta Analítica",
               "nativeQueryRef": "Margem Bruta Analítica",
-              "format": "0.00%;-0.00%;0.00%",
-              "queryRef": "_Medidas.Margem Bruta Analítica"
+              "active": true,
+              "displayName": "Margem bruta",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Receita Analítica Após Devoluções"
+                }
+              },
+              "queryRef": "_Medidas.Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "active": true,
+              "displayName": "Receita após devoluções",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -165,12 +165,12 @@
           {
             "field": {
               "Measure": {
-                "Property": "Receita Analítica Após Devoluções",
                 "Expression": {
                   "SourceRef": {
                     "Entity": "_Medidas"
                   }
-                }
+                },
+                "Property": "Receita Analítica Após Devoluções"
               }
             },
             "direction": "Descending"
@@ -179,69 +179,6 @@
         "isDefaultSort": true
       }
     },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top 5 produtos — receita após devoluções (R$)'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "altText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Cinco produtos com maior receita após devoluções; SKU identifica o eixo, nome completo e medidas de itens ficam no tooltip. O catálogo completo está na matriz e no filtro local.'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "categoryAxis": [
         {
@@ -310,7 +247,83 @@
           }
         }
       ]
-    }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top 5 produtos — receita após devoluções (R$)'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "17D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cinco produtos com maior receita após devoluções; SKU identifica o eixo, nome completo e medidas de itens ficam no tooltip. O catálogo completo está na matriz e no filtro local.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

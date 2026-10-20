@@ -4,10 +4,10 @@
   "position": {
     "x": 1434,
     "y": 304,
-    "z": 1000,
-    "width": 450,
+    "z": 9000,
     "height": 112,
-    "tabOrder": 15
+    "width": 450,
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Perda non-sellable — já incluída",
               "field": {
                 "Measure": {
-                  "Property": "Perda Non-Sellable — Data do Pedido",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Perda Non-Sellable — Data do Pedido"
                 }
               },
+              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido",
               "nativeQueryRef": "Perda Non-Sellable — Data do Pedido",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido"
+              "active": true,
+              "displayName": "Perda non-sellable — já incluída",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Perda non-sellable por coorte do pedido; já está incluída no COGS ajustado. Não deduzir novamente.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

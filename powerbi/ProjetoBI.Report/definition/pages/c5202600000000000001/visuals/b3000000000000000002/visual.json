@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3000000000000000002",
   "position": {
-    "width": 450,
-    "height": 136,
+    "x": 502,
     "y": 128,
-    "tabOrder": 5,
-    "z": 1000,
-    "x": 502
+    "z": 2000,
+    "height": 136,
+    "width": 450,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Pedidos concluídos",
               "field": {
                 "Measure": {
-                  "Property": "Pedidos Concluídos",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Pedidos Concluídos"
                 }
               },
+              "queryRef": "_Medidas.Pedidos Concluídos",
               "nativeQueryRef": "Pedidos Concluídos",
-              "format": "#,##0",
-              "queryRef": "_Medidas.Pedidos Concluídos"
+              "active": true,
+              "displayName": "Pedidos concluídos",
+              "format": "#,##0"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Pedidos com status completed; não reconstrói histórico de status.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }

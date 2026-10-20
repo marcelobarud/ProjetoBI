@@ -5,9 +5,9 @@
     "x": 36,
     "y": 128,
     "z": 1000,
-    "width": 450,
     "height": 136,
-    "tabOrder": 6
+    "width": 450,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -16,21 +16,21 @@
         "Values": {
           "projections": [
             {
-              "active": true,
-              "displayName": "Receita após devoluções",
               "field": {
                 "Measure": {
-                  "Property": "Receita Analítica Após Devoluções",
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Medidas"
                     }
-                  }
+                  },
+                  "Property": "Receita Analítica Após Devoluções"
                 }
               },
+              "queryRef": "_Medidas.Receita Analítica Após Devoluções",
               "nativeQueryRef": "Receita Analítica Após Devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00",
-              "queryRef": "_Medidas.Receita Analítica Após Devoluções"
+              "active": true,
+              "displayName": "Receita após devoluções",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
@@ -127,6 +127,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Receita de produtos após devoluções comerciais, por coorte do pedido, excluindo frete.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
                 }
               }
             }
