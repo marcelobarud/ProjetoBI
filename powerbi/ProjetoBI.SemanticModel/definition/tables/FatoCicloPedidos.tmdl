@@ -1,0 +1,116 @@
+/// Uma linha por pedido; primeiros marcos registrados. Durações em segundos entre instantes originais; ausências permanecem nulas.
+table FatoCicloPedidos
+	lineageTag: 2bf61ca5-2fe3-5748-a45c-cac50e6e9c47
+
+	column sales_order_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 61849835-d693-5b3a-8558-1544061ea92b
+		summarizeBy: none
+		sourceColumn: sales_order_id
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 055e799f-1a6c-500e-a30c-d0a4ac5cad6e
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 711d7d25-def6-50d0-8267-9e3ed074432d
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column sales_channel_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: feee7167-ab51-55bc-a6d5-e0ac9cfbf3d9
+		summarizeBy: none
+		sourceColumn: sales_channel_id
+
+	column salesperson_employee_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4dc15544-cb87-57de-a0f1-619745896a5c
+		summarizeBy: none
+		sourceColumn: salesperson_employee_id
+
+	column order_status
+		dataType: string
+		lineageTag: 494c3919-2ed3-57d9-b84e-502e30ed88e3
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 33a70cb7-53c4-5f1e-ad47-0c9912170a0c
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column placed_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5fd725d7-e355-5f15-98ab-881b1690f4aa
+		summarizeBy: none
+		sourceColumn: placed_at_local
+
+	column confirmed_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 34c97c89-15a7-569e-bcee-86aa3ffdff05
+		summarizeBy: none
+		sourceColumn: confirmed_at_local
+
+	column completed_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0bb3c461-3ea5-558c-9929-3e8d75314133
+		summarizeBy: none
+		sourceColumn: completed_at_local
+
+	column cancelled_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c70cdb8b-721f-5115-97fb-a35f700bc89c
+		summarizeBy: none
+		sourceColumn: cancelled_at_local
+
+	column confirmation_seconds
+		dataType: double
+		isHidden
+		lineageTag: 98789f01-2fda-58ca-b351-94f940534c56
+		summarizeBy: none
+		sourceColumn: confirmation_seconds
+
+	column completion_seconds
+		dataType: double
+		isHidden
+		lineageTag: 22b1b9b1-c6fa-507b-b996-92670f53cf7e
+		summarizeBy: none
+		sourceColumn: completion_seconds
+
+	column has_invalid_sequence
+		dataType: boolean
+		lineageTag: 11b99039-76d5-529f-91e2-e25ee307f734
+		summarizeBy: none
+		sourceColumn: has_invalid_sequence
+
+	partition FatoCicloPedidos = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
+					data_query = "WITH milestones AS ( SELECT sales_order_id, min(occurred_at) FILTER (WHERE status = 'placed') AS placed_at, min(occurred_at) FILTER (WHERE status = 'confirmed') AS confirmed_at, min(occurred_at) FILTER (WHERE status = 'completed') AS completed_at, min(occurred_at) FILTER (WHERE status = 'cancelled') AS cancelled_at FROM sales.order_status_history GROUP BY sales_order_id ) SELECT o.sales_order_id, o.customer_id, o.store_id, o.sales_channel_id, o.salesperson_employee_id, o.order_status, (o.placed_at AT TIME ZONE 'America/Sao_Paulo')::date AS order_date, m.placed_at AT TIME ZONE 'America/Sao_Paulo' AS placed_at_local, m.confirmed_at AT TIME ZONE 'America/Sao_Paulo' AS confirmed_at_local, m.completed_at AT TIME ZONE 'America/Sao_Paulo' AS completed_at_local, m.cancelled_at AT TIME ZONE 'America/Sao_Paulo' AS cancelled_at_local, CASE WHEN m.confirmed_at >= m.placed_at THEN extract(epoch FROM (m.confirmed_at - m.placed_at))::double precision END AS confirmation_seconds, CASE WHEN m.completed_at >= m.placed_at THEN extract(epoch FROM (m.completed_at - m.placed_at))::double precision END AS completion_seconds, (m.confirmed_at IS NOT NULL AND m.placed_at IS NOT NULL AND m.confirmed_at < m.placed_at) OR (m.completed_at IS NOT NULL AND m.placed_at IS NOT NULL AND m.completed_at < m.placed_at) AS has_invalid_sequence FROM sales.sales_orders o LEFT JOIN milestones m USING (sales_order_id)",
+					data = Value.NativeQuery(Source, data_query, null, [EnableFolding = true])
+				in
+					data
+
+	annotation PBI_ResultType = Table

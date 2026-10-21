@@ -4,6 +4,8 @@
 
 > **Em desenvolvimento · Primeira demonstração · Dados 100% sintéticos**
 
+A definição do modelo na branch de desenvolvimento v0.2 foi ampliada para 15 tabelas, 76 medidas e 44 relacionamentos, com novas visões de equipe/ciclo comercial, pagamentos e marcas. Consultas e acessos foram verificados; o carregamento e a homologação no Desktop permanecem pendentes. Consulte o [registro da implementação](docs/powerbi/v0.2-enrichment-implementation.md). As contagens da demonstração abaixo e o PBIX externo ainda se referem à versão anterior.
+
 O ProjetoBI demonstra como uma operação comercial pode ser modelada em PostgreSQL e explorada com Power BI, com atenção à integridade dos dados, rastreabilidade das métricas e evolução incremental do produto. O trabalho combina implementação e revisão humanas com assistência de IA; decisões, escopo e validações permanecem sob supervisão humana.
 
 ## O que o projeto demonstra

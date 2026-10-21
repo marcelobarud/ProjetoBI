@@ -1,0 +1,21 @@
+{
+  "tables": 15,
+  "measures": 76,
+  "original_measures_preserved": 55,
+  "relationships": 44,
+  "pages": 9,
+  "bookmarks": 18,
+  "visual_queries_checked": 98,
+  "checks": [
+    "existing measure prefix (line endings normalized)",
+    "TMDL references",
+    "relationship endpoints",
+    "no fact-to-fact/bidirectional relationships",
+    "report JSON",
+    "visual field references",
+    "new query alias uniqueness",
+    "bookmarks and interactions"
+  ],
+  "engine_tmdl_deserialization": "not executed",
+  "desktop_refresh_and_dax_reconciliation": "not executed"
+}

@@ -1,0 +1,53 @@
+/// Meios de pagamento; dimensão da operação, independente do status comercial do pedido.
+table DimMeioPagamento
+	lineageTag: 5b74d3bd-a070-56c9-bbfa-f58db2ec1285
+
+	column payment_method_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7fab895f-1168-5a2f-a4fd-67b5b4b162f4
+		summarizeBy: none
+		sourceColumn: payment_method_id
+
+	column method_code
+		dataType: string
+		lineageTag: 56e2d107-8e3a-56a5-895b-9a125362965c
+		summarizeBy: none
+		sourceColumn: method_code
+
+	column method_name
+		dataType: string
+		lineageTag: 40c27f69-696f-5d5f-becb-02cf56f72a06
+		summarizeBy: none
+		sourceColumn: method_name
+
+	column method_type
+		dataType: string
+		lineageTag: e7e11e89-28ee-52e5-b6ba-22642a3f8b34
+		summarizeBy: none
+		sourceColumn: method_type
+
+	column is_installment_capable
+		dataType: boolean
+		lineageTag: 505acdcf-112e-5431-882b-e37505d323af
+		summarizeBy: none
+		sourceColumn: is_installment_capable
+
+	column is_active
+		dataType: boolean
+		lineageTag: dba2a49a-78b2-5ca5-a866-0e2c889a2388
+		summarizeBy: none
+		sourceColumn: is_active
+
+	partition DimMeioPagamento = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
+					data_query = "SELECT payment_method_id, method_code, name AS method_name, method_type, is_installment_capable, is_active FROM payments.payment_methods",
+					data = Value.NativeQuery(Source, data_query, null, [EnableFolding = true])
+				in
+					data
+
+	annotation PBI_ResultType = Table

@@ -84,3 +84,98 @@ relationship 2f286926-33ec-5089-bd54-60eef134cf5c
 	fromColumn: FatoDevolucoes.sales_channel_id
 	toColumn: DimCanal.sales_channel_id
 
+
+relationship 75fc54ba-eb41-54d5-8949-0ff0c91ba677
+	fromColumn: FatoPedidos.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship d8df663a-b847-51bf-8b01-f2a9ef8abfa6
+	fromColumn: FatoItensPedido.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship d81f93bc-be1c-576c-99c3-a6dd4da0b8d4
+	fromColumn: FatoCustoFulfillment.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship 22ee6125-8fd1-5e50-963d-6eb6d2388ab2
+	fromColumn: FatoDevolucoes.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship fa8db8c9-9d50-5bf5-8ab5-134a05ade83e
+	fromColumn: FatoHistoricoPedidos.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship 03bfdfdf-ca66-568e-ae85-dd65403d9e02
+	fromColumn: FatoCicloPedidos.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship 59e77243-cf64-5414-be93-f5b59f357062
+	fromColumn: FatoPagamentos.salesperson_employee_id
+	toColumn: DimVendedor.employee_id
+
+relationship d30a1e2c-8528-563c-b467-951fd6db65a1
+	fromColumn: FatoHistoricoPedidos.order_date
+	toColumn: DimCalendario.Data
+
+relationship 2740995d-2dbc-59ca-97de-3b4b7b448025
+	fromColumn: FatoHistoricoPedidos.customer_id
+	toColumn: DimCliente.customer_id
+
+relationship 567d6471-92bb-5804-96dd-52df86679466
+	fromColumn: FatoHistoricoPedidos.store_id
+	toColumn: DimLoja.store_id
+
+relationship a897d1b8-4f1d-511e-b389-a38904b2a6f9
+	fromColumn: FatoHistoricoPedidos.sales_channel_id
+	toColumn: DimCanal.sales_channel_id
+
+relationship 68865413-61d5-597f-b2a1-477205736eae
+	fromColumn: FatoCicloPedidos.order_date
+	toColumn: DimCalendario.Data
+
+relationship 4645b3e4-196c-58cb-8d67-1c2744c38195
+	fromColumn: FatoCicloPedidos.customer_id
+	toColumn: DimCliente.customer_id
+
+relationship 2054a43a-6f70-586d-82f6-eaa031e551fa
+	fromColumn: FatoCicloPedidos.store_id
+	toColumn: DimLoja.store_id
+
+relationship 64e8ce8f-c5b6-5584-866f-3d652bf353ce
+	fromColumn: FatoCicloPedidos.sales_channel_id
+	toColumn: DimCanal.sales_channel_id
+
+relationship 20ad7f42-77b7-5c01-a884-dbe450540ef5
+	fromColumn: FatoPagamentos.order_date
+	toColumn: DimCalendario.Data
+
+relationship 0e0bef39-860a-577a-9b5b-d481a780de7c
+	fromColumn: FatoPagamentos.customer_id
+	toColumn: DimCliente.customer_id
+
+relationship 09c05b98-718c-5c02-82cb-0c21c0d8bb04
+	fromColumn: FatoPagamentos.store_id
+	toColumn: DimLoja.store_id
+
+relationship 806e275f-b512-5afa-9c11-7d5a730941cc
+	fromColumn: FatoPagamentos.sales_channel_id
+	toColumn: DimCanal.sales_channel_id
+
+relationship 5cf45a49-9104-5e47-bb31-f398ae9ca4da
+	isActive: false
+	fromColumn: FatoHistoricoPedidos.event_date
+	toColumn: DimCalendario.Data
+
+relationship 7ce75440-87bc-50e8-829c-e92f2a144098
+	isActive: false
+	fromColumn: FatoPagamentos.attempted_date
+	toColumn: DimCalendario.Data
+
+relationship 8474e920-3ecf-58d7-b03d-f7c12b688652
+	isActive: false
+	fromColumn: FatoPagamentos.settled_date
+	toColumn: DimCalendario.Data
+
+relationship 76313a85-4f1e-5080-a188-ce10886c99c2
+	fromColumn: FatoPagamentos.payment_method_id
+	toColumn: DimMeioPagamento.payment_method_id

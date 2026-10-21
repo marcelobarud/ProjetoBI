@@ -564,3 +564,129 @@ table _Medidas
 		mode: import
 		source = ROW ( "_Apoio", BLANK () )
 
+
+	/// Pedidos da coorte comercial, uma linha por pedido, incluindo marcos ausentes.
+	measure 'Pedidos no Histórico Comercial' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNTROWS ( 'FatoCicloPedidos' ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 1f64d695-95dc-5598-a729-aac7e4c8079d
+
+	/// Pedidos com primeiros marcos placed/confirmed válidos; ausentes não viram zero.
+	measure 'Pedidos com Marco de Confirmação' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNT ( 'FatoCicloPedidos'[confirmation_seconds] ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 76a2a9ea-068d-5f07-a538-9625edb16487
+
+	/// Pedidos com primeiros marcos placed/completed válidos; não conta eventos duplicados.
+	measure 'Pedidos com Marco de Conclusão' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNT ( 'FatoCicloPedidos'[completion_seconds] ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: ab0f41b9-21c6-5503-9bc6-ec5108e40785
+
+	/// Média por pedido entre primeiros instantes placed e confirmed. Duração real em horas; calendário pela coorte do pedido.
+	measure 'Tempo Médio até Confirmação (h)' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), DIVIDE ( AVERAGE ( 'FatoCicloPedidos'[confirmation_seconds] ), 3600 ) )
+		formatString: 0.00
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 91e8b8b3-5a92-5624-a00b-091d3253489a
+
+	/// Média por pedido com placed/completed válidos; não é SLA ou média ponderada por evento.
+	measure 'Tempo Médio até Conclusão (h)' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), DIVIDE ( AVERAGE ( 'FatoCicloPedidos'[completion_seconds] ), 3600 ) )
+		formatString: 0.00
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 48a1e438-928a-51f2-80b8-fc1c40559f86
+
+	/// Mediana entre primeiros placed/completed por pedido da coorte. Ausências como BLANK.
+	measure 'Tempo Mediano até Conclusão (h)' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), DIVIDE ( MEDIAN ( 'FatoCicloPedidos'[completion_seconds] ), 3600 ) )
+		formatString: 0.00
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 8c3c5af3-2b22-54ab-8e8f-e3191a743db3
+
+	/// Quantidade de eventos, não pedidos; filtrados pela data do pedido. Não somar como volume de vendas.
+	measure 'Eventos de Status — Coorte do Pedido' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNTROWS ( 'FatoHistoricoPedidos' ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: c7b7e7f2-2507-5074-b41d-5cb9a4933880
+
+	/// Pedidos distintos com evento no contexto; usar com event_status para alcance das etapas registradas.
+	measure 'Pedidos com Evento — Coorte do Pedido' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), DISTINCTCOUNT ( 'FatoHistoricoPedidos'[sales_order_id] ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 11bb3894-6cf9-5c67-80c6-9202e779cf32
+
+	/// Eventos por data local do evento; substitui o papel padrão de coorte.
+	measure 'Eventos de Status — Data do Evento' = CALCULATE ( [Eventos de Status — Coorte do Pedido], USERELATIONSHIP ( 'FatoHistoricoPedidos'[event_date], 'DimCalendario'[Data] ) )
+		formatString: #,0
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 9ecdf248-9295-58ff-8887-f968fa42cd79
+
+	/// Operações/tentativas, não pedidos. Calendário padrão por coorte do pedido.
+	measure 'Operações de Pagamento' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNTROWS ( 'FatoPagamentos' ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: 389cefa1-feee-54a1-ac88-801a35e69b1c
+
+	/// Pedidos distintos com pelo menos uma operação; não inclui pedidos sem operação.
+	measure 'Pedidos com Operação de Pagamento' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), DISTINCTCOUNT ( 'FatoPagamentos'[sales_order_id] ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: 40ae00cc-9642-5b33-bf2e-696018622b04
+
+	/// Operações no estado settled; não exige pedido comercial completed.
+	measure 'Operações Liquidadas' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( COUNTROWS ( 'FatoPagamentos' ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] = "settled" ) ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: e3d9d410-6812-58ad-be23-420b4e839ed4
+
+	/// Operações declined/failed. Denominador de taxa deve ser operações, não pedidos.
+	measure 'Operações Recusadas ou Falhas' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( COUNTROWS ( 'FatoPagamentos' ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] IN { "declined", "failed" } ) ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: fd48d188-0463-51e6-9e1a-0533c93f1ddc
+
+	/// Cancelamento da operação de pagamento, independente do pedido.
+	measure 'Operações Canceladas' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( COUNTROWS ( 'FatoPagamentos' ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] = "cancelled" ) ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: 50942ba6-3986-5ce2-b3f6-916271da4337
+
+	/// Fração de operações settled no contexto. Um filtro de status condiciona o denominador; não é conversão de clientes.
+	measure 'Taxa de Liquidação — Operações' = DIVIDE ( [Operações Liquidadas], [Operações de Pagamento] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 13 | Pagamentos
+		lineageTag: 7a68270a-bbd9-5414-97d0-3b113e6b3916
+
+	/// Fração de tentativas declined/failed no contexto; não representa taxa de pedidos perdidos.
+	measure 'Taxa de Recusa ou Falha — Operações' = DIVIDE ( [Operações Recusadas ou Falhas], [Operações de Pagamento] )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 13 | Pagamentos
+		lineageTag: 98bc9c56-23fa-52fe-9d79-58a63dd27099
+
+	/// BRL por coorte do pedido. Valor settled antes de refunds, sem exigir pedido completed; não equivale a receita de produtos ou caixa conciliado.
+	measure 'Valor Liquidado — Coorte do Pedido' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( SUM ( 'FatoPagamentos'[amount] ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] = "settled" ) ) )
+		formatString: $ #,##0.00;($ #,##0.00);$ 0.00
+		displayFolder: 13 | Pagamentos
+		lineageTag: d461a331-b6fd-5fc7-a526-812a9c30ef29
+
+	/// Pedidos distintos com operação settled; não igual a pedidos concluídos.
+	measure 'Pedidos com Pagamento Liquidado' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( DISTINCTCOUNT ( 'FatoPagamentos'[sales_order_id] ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] = "settled" ) ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: 8d1d4333-de77-5e16-b714-23812c881ace
+
+	/// BRL settled agrupado pela data local de liquidação, antes de refunds.
+	measure 'Valor Liquidado — Data da Liquidação' = CALCULATE ( [Valor Liquidado — Coorte do Pedido], USERELATIONSHIP ( 'FatoPagamentos'[settled_date], 'DimCalendario'[Data] ) )
+		formatString: $ #,##0.00;($ #,##0.00);$ 0.00
+		displayFolder: 13 | Pagamentos
+		lineageTag: 6d57cff6-e8a2-5c23-be13-e7668bd2873c
+
+	/// Operações pela data local da tentativa, substituindo coorte do pedido.
+	measure 'Operações — Data da Tentativa' = CALCULATE ( [Operações de Pagamento], USERELATIONSHIP ( 'FatoPagamentos'[attempted_date], 'DimCalendario'[Data] ) )
+		formatString: #,0
+		displayFolder: 13 | Pagamentos
+		lineageTag: adebc2a5-d76b-586e-ad8a-18a9a0e80d73
+
+	/// Horas entre tentativa e liquidação para operações settled com intervalo válido; não é prazo de repasse bancário.
+	measure 'Tempo Médio até Liquidação (h)' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), CALCULATE ( DIVIDE ( AVERAGE ( 'FatoPagamentos'[settlement_seconds] ), 3600 ), KEEPFILTERS ( 'FatoPagamentos'[payment_status] = "settled" ) ) )
+		formatString: 0.00
+		displayFolder: 13 | Pagamentos
+		lineageTag: c17806bd-019a-587c-85f8-6313f379f9cd

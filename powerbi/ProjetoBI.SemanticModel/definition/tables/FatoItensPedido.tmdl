@@ -145,12 +145,20 @@ table FatoItensPedido
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column salesperson_employee_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 73252cb5-3c7c-5cc2-89ff-13ea8da559bb
+		summarizeBy: none
+		sourceColumn: salesperson_employee_id
+
 	partition FatoItensPedido = m
 		mode: import
 		source =
 				let
 					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
-					items_query = "WITH item_discount AS (SELECT sales_order_id, sales_order_item_id, sum(amount) AS item_discount_amount FROM sales.applied_discounts GROUP BY sales_order_id, sales_order_item_id) SELECT items.*, coalesce(discounts.item_discount_amount, 0::numeric) AS item_discount_amount, (orders.placed_at AT TIME ZONE 'America/Sao_Paulo')::date AS order_date, orders.customer_id, orders.store_id, orders.sales_channel_id FROM sales.sales_order_items AS items LEFT JOIN sales.sales_orders AS orders USING (sales_order_id) LEFT JOIN item_discount AS discounts USING (sales_order_id, sales_order_item_id)",
+					items_query = "WITH item_discount AS (SELECT sales_order_id, sales_order_item_id, sum(amount) AS item_discount_amount FROM sales.applied_discounts GROUP BY sales_order_id, sales_order_item_id) SELECT items.*, coalesce(discounts.item_discount_amount, 0::numeric) AS item_discount_amount, (orders.placed_at AT TIME ZONE 'America/Sao_Paulo')::date AS order_date, orders.customer_id, orders.store_id, orders.sales_channel_id, orders.salesperson_employee_id FROM sales.sales_order_items AS items LEFT JOIN sales.sales_orders AS orders USING (sales_order_id) LEFT JOIN item_discount AS discounts USING (sales_order_id, sales_order_item_id)",
 					sales_order_items = Value.NativeQuery(Source, items_query, null, [EnableFolding = true]),
 					money_as_fixed_decimal = Table.TransformColumnTypes(sales_order_items, {{"unit_sale_price", Currency.Type}, {"item_discount_amount", Currency.Type}})
 				in

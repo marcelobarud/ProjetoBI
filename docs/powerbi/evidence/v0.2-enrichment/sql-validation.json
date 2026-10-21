@@ -1,0 +1,89 @@
+{
+  "database": "projeto_bi",
+  "read_role": "projetobi_pbi_ro",
+  "access_migration": "004_powerbi_enrichment_read_access.sql",
+  "checks": {
+    "dim_meio_pagamento": {
+      "rows": 5,
+      "unique_keys": 5
+    },
+    "dim_vendedor": {
+      "rows": 90,
+      "unique_keys": 90
+    },
+    "fato_ciclo_pedidos": {
+      "rows": 120000,
+      "unique_keys": 120000
+    },
+    "fato_historico_pedidos": {
+      "rows": 478483,
+      "unique_keys": 478483
+    },
+    "fato_pagamentos": {
+      "rows": 127380,
+      "unique_keys": 127380
+    },
+    "cycle_baseline": {
+      "invalid_sequence": 0,
+      "confirmed": 118913,
+      "completed": 116305,
+      "confirmation_hours_avg": 0.05,
+      "completion_hours_avg": 101.4511872519095,
+      "completion_hours_median": 20.0
+    },
+    "payment_by_status": [
+      [
+        "cancelled",
+        3265,
+        3265,
+        "26036085.71"
+      ],
+      [
+        "declined",
+        2742,
+        2742,
+        "22618230.87"
+      ],
+      [
+        "failed",
+        1141,
+        1141,
+        "9017056.54"
+      ],
+      [
+        "settled",
+        120232,
+        116735,
+        "953974572.04"
+      ]
+    ],
+    "FatoItensPedido": {
+      "before_rows": 241637,
+      "after_rows": 241637
+    },
+    "FatoCustoFulfillment": {
+      "before_rows": 237742,
+      "after_rows": 237742
+    },
+    "FatoDevolucoes": {
+      "before_rows": 7129,
+      "after_rows": 7129
+    },
+    "DimProduto": {
+      "before_rows": 1000,
+      "after_rows": 1000
+    },
+    "event_date_range": [
+      "2023-01-02",
+      "2026-09-30"
+    ],
+    "payment_date_range": [
+      "2023-01-02",
+      "2026-09-29",
+      "2023-01-02",
+      "2026-09-29"
+    ],
+    "role_has_no_write_on_new_sources": true
+  },
+  "validation_transaction": "ROLLBACK"
+}

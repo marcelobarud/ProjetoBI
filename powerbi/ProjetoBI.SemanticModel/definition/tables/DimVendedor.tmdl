@@ -1,0 +1,55 @@
+/// Vendedor cadastral atual. Não representa lotação histórica; preserva membro sem atribuição.
+table DimVendedor
+	lineageTag: 09baa2c4-e73a-5920-bc14-df3db44874c0
+
+	column employee_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b3914bc5-18f0-5653-a11c-93217797ad6c
+		summarizeBy: none
+		sourceColumn: employee_id
+
+	column employee_code
+		dataType: string
+		lineageTag: 26042b5c-72e2-593d-960f-b82043bd93db
+		summarizeBy: none
+		sourceColumn: employee_code
+
+	column seller_name
+		dataType: string
+		lineageTag: 24bda34f-d60d-5a0b-9aa8-1222976b014f
+		summarizeBy: none
+		sourceColumn: seller_name
+
+	column employee_status
+		dataType: string
+		lineageTag: 06945f0f-d030-54e9-9369-aaa47979cc8f
+		summarizeBy: none
+		sourceColumn: employee_status
+
+	column hired_on
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f10314b-70e3-51d3-8655-41fa2175b18f
+		summarizeBy: none
+		sourceColumn: hired_on
+
+	column terminated_on
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dd7ebc24-8b37-5ff7-894e-0d5c7e4f07eb
+		summarizeBy: none
+		sourceColumn: terminated_on
+
+	partition DimVendedor = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
+					data_query = "SELECT employee_id, employee_code, concat_ws(' ', first_name, last_name) AS seller_name, status AS employee_status, hired_on, terminated_on FROM core.employees",
+					data = Value.NativeQuery(Source, data_query, null, [EnableFolding = true])
+				in
+					data
+
+	annotation PBI_ResultType = Table

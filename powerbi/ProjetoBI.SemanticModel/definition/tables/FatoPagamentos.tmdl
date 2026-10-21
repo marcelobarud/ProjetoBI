@@ -1,0 +1,139 @@
+/// Uma linha por operação de pagamento. Valor inclui operações com estados distintos; medidas de liquidação filtram settled. Coorte padrão pela data do pedido.
+table FatoPagamentos
+	lineageTag: 7cea634f-6576-50df-896a-a93987cbf09c
+
+	column payment_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 00f33dc1-df29-52a8-9f9e-b55cf0e6b9d5
+		summarizeBy: none
+		sourceColumn: payment_id
+
+	column sales_order_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 57010452-4c55-5b07-8084-b309e5981eb1
+		summarizeBy: none
+		sourceColumn: sales_order_id
+
+	column payment_method_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 2967afd6-6c33-5867-8812-cc6306a738c5
+		summarizeBy: none
+		sourceColumn: payment_method_id
+
+	column payment_status
+		dataType: string
+		lineageTag: bb15a6fc-ef32-559a-a527-43a5b4ab43f4
+		summarizeBy: none
+		sourceColumn: payment_status
+
+	column amount
+		dataType: decimal
+		lineageTag: 7b3e6fad-657b-5905-9dff-a4be545ad4d0
+		summarizeBy: none
+		sourceColumn: amount
+
+	column currency_code
+		dataType: string
+		lineageTag: e8d361f7-8d43-59d8-8851-f522939de61d
+		summarizeBy: none
+		sourceColumn: currency_code
+
+	column attempted_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e6148f05-2399-58f2-b2c5-43b5d5cfdd41
+		summarizeBy: none
+		sourceColumn: attempted_at_local
+
+	column authorized_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e53daef9-a58e-53cd-a2ac-ea3db500ed67
+		summarizeBy: none
+		sourceColumn: authorized_at_local
+
+	column settled_at_local
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29630859-1d44-5e50-bbbd-bf080237e079
+		summarizeBy: none
+		sourceColumn: settled_at_local
+
+	column attempted_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ffec7316-40d8-5c4d-a3b3-4b1fa10a2f26
+		summarizeBy: none
+		sourceColumn: attempted_date
+
+	column settled_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0cda81e6-2727-576e-9da7-ac7452c2cecf
+		summarizeBy: none
+		sourceColumn: settled_date
+
+	column order_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3dfec4ca-1e29-585a-9883-8d349f7b1aea
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: e7cae1c9-eac7-5f72-b3c7-baf8b7c768e2
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column store_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: b0c33895-1776-5b51-aff6-3c675067a29b
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column sales_channel_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d7fc687f-edb0-5d21-acd5-3fd158f5c433
+		summarizeBy: none
+		sourceColumn: sales_channel_id
+
+	column salesperson_employee_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fd802f02-a1f7-5585-a992-0540ba297cd4
+		summarizeBy: none
+		sourceColumn: salesperson_employee_id
+
+	column settlement_seconds
+		dataType: double
+		isHidden
+		lineageTag: c0f863b0-322a-5dbf-a386-51a74d7c4969
+		summarizeBy: none
+		sourceColumn: settlement_seconds
+
+	partition FatoPagamentos = m
+		mode: import
+		source =
+				let
+					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
+					data_query = "SELECT p.payment_id, p.sales_order_id, p.payment_method_id, p.status AS payment_status, p.amount, p.currency_code, p.attempted_at AT TIME ZONE 'America/Sao_Paulo' AS attempted_at_local, p.authorized_at AT TIME ZONE 'America/Sao_Paulo' AS authorized_at_local, p.settled_at AT TIME ZONE 'America/Sao_Paulo' AS settled_at_local, (p.attempted_at AT TIME ZONE 'America/Sao_Paulo')::date AS attempted_date, (p.settled_at AT TIME ZONE 'America/Sao_Paulo')::date AS settled_date, (o.placed_at AT TIME ZONE 'America/Sao_Paulo')::date AS order_date, o.customer_id, o.store_id, o.sales_channel_id, o.salesperson_employee_id, CASE WHEN p.settled_at >= p.attempted_at THEN extract(epoch FROM (p.settled_at - p.attempted_at))::double precision END AS settlement_seconds FROM payments.payments p JOIN sales.sales_orders o USING (sales_order_id)",
+					data = Value.NativeQuery(Source, data_query, null, [EnableFolding = true]),
+					typed = Table.TransformColumnTypes(data, {{"amount", Currency.Type}})
+				in
+					typed
+
+	annotation PBI_ResultType = Table

@@ -11,7 +11,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","TMDLView_Desktop"]
 
-annotation PBI_QueryOrder = ["DimCalendario","DimCanal","DimCliente","DimLoja","DimProduto","FatoItensPedido","FatoPedidos","FatoCustoFulfillment","FatoDevolucoes"]
+annotation PBI_QueryOrder = ["DimCalendario","DimCanal","DimCliente","DimLoja","DimProduto","FatoItensPedido","FatoPedidos","FatoCustoFulfillment","FatoDevolucoes","DimVendedor","DimMeioPagamento","FatoHistoricoPedidos","FatoCicloPedidos","FatoPagamentos"]
 
 ref table DimProduto
 ref table DimLoja
@@ -23,6 +23,16 @@ ref table DimCalendario
 ref table _Medidas
 ref table FatoDevolucoes
 ref table FatoCustoFulfillment
+
+ref table DimVendedor
+
+ref table DimMeioPagamento
+
+ref table FatoHistoricoPedidos
+
+ref table FatoCicloPedidos
+
+ref table FatoPagamentos
 
 ref cultureInfo pt-BR
 

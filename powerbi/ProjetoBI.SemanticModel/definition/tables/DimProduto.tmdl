@@ -144,12 +144,24 @@ table DimProduto
 
 		annotation SummarizationSetBy = Automatic
 
+	column brand_code
+		dataType: string
+		lineageTag: 821050f8-30d1-53c4-a170-1822a08ae14d
+		summarizeBy: none
+		sourceColumn: brand_code
+
+	column brand_name
+		dataType: string
+		lineageTag: 27a3e7fe-9883-5949-b663-182bfcc72dc8
+		summarizeBy: none
+		sourceColumn: brand_name
+
 	partition DimProduto = m
 		mode: import
 		source =
 				let
 					Source = PostgreSQL.Database("127.0.0.1:5432", "projeto_bi"),
-					products_query = "SELECT p.*, c.category_code, c.name AS category_name, c.parent_category_id, parent.category_code AS parent_category_code, parent.name AS parent_category_name, c.is_active AS category_is_active FROM catalog.products AS p LEFT JOIN catalog.categories AS c ON c.category_id = p.category_id LEFT JOIN catalog.categories AS parent ON parent.category_id = c.parent_category_id",
+					products_query = "SELECT p.*, b.brand_code, b.name AS brand_name, c.category_code, c.name AS category_name, c.parent_category_id, parent.category_code AS parent_category_code, parent.name AS parent_category_name, c.is_active AS category_is_active FROM catalog.products AS p LEFT JOIN catalog.brands AS b ON b.brand_id = p.brand_id LEFT JOIN catalog.categories AS c ON c.category_id = p.category_id LEFT JOIN catalog.categories AS parent ON parent.category_id = c.parent_category_id",
 					products_with_categories = Value.NativeQuery(Source, products_query, null, [EnableFolding = true])
 				in
 				products_with_categories
