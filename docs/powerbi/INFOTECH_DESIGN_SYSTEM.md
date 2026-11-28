@@ -502,7 +502,7 @@ O usuário autorizou estender o estilo da página Comercial — Esboço às dema
 ### 20.1 Hierarquia e geometria
 
 - Canvas 1920 × 1080, FitToPage, background de imagem aprovado e paleta existente.
-- Três cards laterais: x36, largura 380, altura 136, y140/292/444. Título 13 pt; callout numérico padronizado em 28 pt para valores, contagens e percentuais (ajuste solicitado em 2026-11-28); contagens sem casas decimais.
+- Três cards laterais: x36, largura 380, altura 136, y140/292/444. Título 16 pt; callout numérico padronizado em 28 pt para valores, contagens e percentuais (ajuste solicitado em 2026-11-28); contagens sem casas decimais.
 - Visual principal: x440, y140, 1444 × 440. Dois apoios: x36/y604, 640 × 420; x700/y604, 1184 × 420. Títulos 16 pt, superfícies brancas e raio 28 px.
 - Rodapé em x36/y1036, 1848 × 32, com contexto de datas, unidades e limitações pertinentes.
 - Cabeçalhos, monogramas, navegador, botões, grupos e segmentadores mantêm seu conteúdo e configuração. Painéis de filtros continuam como sobreposição temporária; os filtros de categoria/produto/marca permanecem nos painéis das páginas correspondentes.
@@ -594,3 +594,31 @@ Checagem desta etapa: oito páginas visíveis e oito navegadores 4×2; quinze ta
 A correção solicitada durante a preparação do commit foi incluída: os 22 gráficos/matrizes têm subtítulo explícito em português. Onde faltava texto, foi substituída a possibilidade de geração automática com conectores como by por uma descrição curta coerente com as consultas atuais. Subtítulos já escritos foram preservados, substituindo by por por quando aplicável. As opções de ocultação explicitamente salvas pelo usuário continuam preservadas. Consultas, posições e estilos dos dados não foram alterados.
 
 Verificação: todas as definições de subtítulo têm texto explícito e nenhum contém o conector by como palavra isolada. Essa correção integra o mesmo commit autorizado de consolidação.
+
+
+### 20.10 Legibilidade dos rótulos de dados e títulos dos cards — 2026-11-28
+
+Por solicitação do usuário, os 24 cards atuais têm título com tamanho 16 no Power BI (`title.fontSize=16D`); callouts, títulos textuais, unidades e precisão foram preservados.
+
+Os sete gráficos de barras/colunas têm data labels em Segoe UI Semibold, tamanho13, texto navy `#142238`, fundo azul-claro `#EAF1FE` opaco e posicionamento automático. Unidades, precisão monetária/inteira e cálculos existentes foram mantidos. As propriedades `enableBackground`, `backgroundColor`, `backgroundTransparency`, `color`, `fontSize`, `fontFamily` e `labelPosition` foram conferidas no schema oficial de temas Microsoft2.159.
+
+Comparação estrutural confirmou consultas, posições e demais propriedades intactas; arquivos do modelo e mudanças manuais fora desse escopo foram preservados por SHA-256. `git diff --check` passou. A aparência efetiva permanece para conferência no Desktop. Nenhum refresh, acesso ao banco ou commit nesta etapa.
+
+
+### 20.11 Subtítulos em tamanho 14 — 2026-11-28
+
+Todos os subtítulos definidos nos visuais foram padronizados em tamanho 14 no Power BI (`subTitle.fontSize=14D`). Textos, cores, opções de exibição/ocultação, consultas e posições foram preservados. A comparação estrutural confirmou alteração somente no tamanho dos subtítulos; arquivos fora do escopo foram preservados por SHA-256. `git diff --check` passou. Renderização no Desktop permanece para conferência do usuário. Sem commit nesta etapa.
+
+
+### 20.12 Data labels conforme referência manual — 2026-11-28
+
+O gráfico Ticket médio · lojas (`c5202600000000000001/b5000000000000000002`) foi adotado como referência dos data labels nos sete gráficos de barras/colunas. Foram copiados a fonte regular em tamanho13, texto escuro, fundo do tema opaco e posição externa ao final da barra. O preenchimento do fundo segue a expressão do tema salva manualmente no gráfico de referência.
+
+Todos os rótulos exibem o número completo (`labelDisplayUnits=1D`), sem abreviação automática. Contagens inteiras usam precisão zero e separador de milhares; valores monetários mantêm centavos com duas casas, como no exemplo enviado. As escalas dos eixos, consultas, valores e posições dos visuais não foram alterados. O ajuste se limita ao objeto labels e preserva os demais ajustes manuais.
+
+A comparação estrutural confirmou esse limite de alteração, com arquivos externos ao escopo preservados por SHA-256. `git diff --check` passou. A legibilidade efetiva e eventual supressão de rótulos por falta de espaço devem ser conferidas no Desktop. Sem refresh, alteração semântica ou commit nesta etapa.
+
+
+### 20.13 Abreviação dos rótulos monetários — 2026-11-28
+
+Por solicitação do usuário, os seis gráficos de barras/colunas com medidas monetárias passam a usar unidades automáticas nos data labels (`labelDisplayUnits=0D`), mantendo duas casas decimais. As contagens continuam sem abreviação (`1D`) e sem casas decimais. Fonte, fundo, posição externa, escalas dos eixos e consultas foram preservados. A comparação estrutural confirmou alteração somente nas propriedades de unidades/precisão dos labels monetários; `git diff --check` passou. Sem commit nesta etapa; renderização pendente de conferência no Desktop.

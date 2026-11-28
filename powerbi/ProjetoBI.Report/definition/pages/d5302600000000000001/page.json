@@ -134,6 +134,5 @@
       "target": "d5000000000000000001",
       "type": "DataFilter"
     }
-  ],
-  "visibility": "AlwaysVisible"
+  ]
 }

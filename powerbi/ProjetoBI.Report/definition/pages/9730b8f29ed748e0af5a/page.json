@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "9730b8f29ed748e0af5a",
-  "displayName": "Comercial — Esboço",
+  "displayName": "Comercial",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -134,6 +134,5 @@
       "target": "b0efa68b28784fb89f08",
       "type": "NoFilter"
     }
-  ],
-  "visibility": "AlwaysVisible"
+  ]
 }

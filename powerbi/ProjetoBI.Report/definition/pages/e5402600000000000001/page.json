@@ -99,6 +99,5 @@
       "target": "e5200000000000000001",
       "type": "DataFilter"
     }
-  ],
-  "visibility": "AlwaysVisible"
+  ]
 }
