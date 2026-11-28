@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "9730b8f29ed748e0af5a",
+  "displayName": "Comercial — Esboço",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F7FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'infotech-executiva-background-v02.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "infotech-executiva-background-v02.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "117d0a01760d4f9bb681",
+      "target": "6b5138dbb0074c479ec0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "117d0a01760d4f9bb681",
+      "target": "3ba6e60c296844bdac24",
+      "type": "DataFilter"
+    },
+    {
+      "source": "117d0a01760d4f9bb681",
+      "target": "6fb7214fe83f48099af7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "117d0a01760d4f9bb681",
+      "target": "3fb9edd41c87452cb901",
+      "type": "DataFilter"
+    },
+    {
+      "source": "117d0a01760d4f9bb681",
+      "target": "b0efa68b28784fb89f08",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b0efa68b28784fb89f08",
+      "target": "6b5138dbb0074c479ec0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b0efa68b28784fb89f08",
+      "target": "3ba6e60c296844bdac24",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b0efa68b28784fb89f08",
+      "target": "6fb7214fe83f48099af7",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b0efa68b28784fb89f08",
+      "target": "117d0a01760d4f9bb681",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b0efa68b28784fb89f08",
+      "target": "3fb9edd41c87452cb901",
+      "type": "DataFilter"
+    },
+    {
+      "source": "3fb9edd41c87452cb901",
+      "target": "6b5138dbb0074c479ec0",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3fb9edd41c87452cb901",
+      "target": "3ba6e60c296844bdac24",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3fb9edd41c87452cb901",
+      "target": "6fb7214fe83f48099af7",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3fb9edd41c87452cb901",
+      "target": "117d0a01760d4f9bb681",
+      "type": "NoFilter"
+    },
+    {
+      "source": "3fb9edd41c87452cb901",
+      "target": "b0efa68b28784fb89f08",
+      "type": "NoFilter"
+    }
+  ],
+  "visibility": "AlwaysVisible"
+}

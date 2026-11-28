@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b5000000000000000001",
   "position": {
     "x": 36,
-    "y": 740,
-    "z": 11000,
-    "height": 304,
-    "width": 912,
-    "tabOrder": 14000
+    "y": 604,
+    "z": 5000,
+    "height": 420,
+    "width": 640,
+    "tabOrder": 7000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "donutChart",
     "query": {
       "queryState": {
         "Category": {
@@ -28,8 +28,45 @@
               },
               "queryRef": "DimCanal.name",
               "nativeQueryRef": "name",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pedidos Concluídos"
+                }
+              },
+              "queryRef": "_Medidas.Pedidos Concluídos",
+              "nativeQueryRef": "Pedidos concluídos",
               "active": true,
-              "displayName": "Canal"
+              "displayName": "Pedidos concluídos",
+              "format": "#,##0"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa de Cancelamento"
+                }
+              },
+              "queryRef": "_Medidas.Taxa de Cancelamento",
+              "nativeQueryRef": "Cancelamento no canal",
+              "active": true,
+              "displayName": "Cancelamento no canal",
+              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         },
@@ -43,14 +80,14 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Receita Líquida de Produtos — Antes de Devoluções"
+                  "Property": "Total de Pedidos"
                 }
               },
-              "queryRef": "_Medidas.Receita Líquida de Produtos — Antes de Devoluções",
-              "nativeQueryRef": "Receita Líquida de Produtos — Antes de Devoluções",
+              "queryRef": "_Medidas.Total de Pedidos",
+              "nativeQueryRef": "Total de Pedidos",
               "active": true,
-              "displayName": "Receita antes de devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+              "displayName": "Pedidos",
+              "format": "#,##0"
             }
           ]
         }
@@ -65,7 +102,7 @@
                     "Entity": "_Medidas"
                   }
                 },
-                "Property": "Receita Líquida de Produtos — Antes de Devoluções"
+                "Property": "Total de Pedidos"
               }
             },
             "direction": "Descending"
@@ -75,67 +112,27 @@
       }
     },
     "objects": {
-      "categoryAxis": [
+      "legend": [
         {
           "properties": {
-            "fontFamily": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "general": [
-        {
-          "properties": {
-            "responsive": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "13D"
                 }
               }
             }
@@ -147,17 +144,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita comercial por canal (R$ milhões)'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participação dos canais · pedidos'"
                 }
               }
             },
@@ -171,20 +168,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "16D"
                 }
               }
             }
@@ -197,7 +181,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Receita de produtos antes de devoluções por Canal, decrescente; inclui membro sem loja quando existente.'"
+                  "Value": "'Distribuição do total de pedidos por canal, incluindo todos os status. As fatias são proporções calculadas pelo visual.'"
                 }
               }
             }
@@ -211,6 +195,64 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total de pedidos distribuído entre os canais.'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

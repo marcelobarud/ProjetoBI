@@ -1,19 +1,19 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e5200000000000000001",
   "position": {
-    "x": 972,
-    "y": 696,
-    "z": 12000,
-    "height": 348,
-    "width": 912,
-    "tabOrder": 16000
+    "x": 440,
+    "y": 140,
+    "z": 4000,
+    "height": 440,
+    "width": 1444,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Category": {
+        "Rows": {
           "projections": [
             {
               "field": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "DimProduto.category_name",
-              "nativeQueryRef": "category_name",
+              "nativeQueryRef": "Categoria",
               "active": true,
               "displayName": "Categoria"
             }
           ]
         },
-        "Tooltips": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -43,13 +43,30 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Receita Analítica Após Devoluções"
+                  "Property": "COGS Original Concluído — Data do Pedido"
                 }
               },
-              "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "queryRef": "_Medidas.COGS Original Concluído — Data do Pedido",
+              "nativeQueryRef": "COGS original",
               "active": true,
-              "displayName": "Receita após devoluções",
+              "displayName": "COGS original",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Reversão COGS Sellable — Data do Pedido"
+                }
+              },
+              "queryRef": "_Medidas.Reversão COGS Sellable — Data do Pedido",
+              "nativeQueryRef": "Reversão vendável",
+              "active": true,
+              "displayName": "Reversão vendável",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
@@ -64,9 +81,26 @@
                 }
               },
               "queryRef": "_Medidas.COGS Analítico Ajustado",
-              "nativeQueryRef": "COGS Analítico Ajustado",
+              "nativeQueryRef": "COGS ajustado",
               "active": true,
               "displayName": "COGS ajustado",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Perda Non-Sellable — Data do Pedido"
+                }
+              },
+              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido",
+              "nativeQueryRef": "Perda não vendável",
+              "active": true,
+              "displayName": "Perda não vendável",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
@@ -81,113 +115,123 @@
                 }
               },
               "queryRef": "_Medidas.Margem Bruta Analítica",
-              "nativeQueryRef": "Margem Bruta Analítica",
+              "nativeQueryRef": "Margem",
               "active": true,
-              "displayName": "Margem bruta",
+              "displayName": "Margem",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Lucro Bruto Analítico"
-                }
-              },
-              "queryRef": "_Medidas.Lucro Bruto Analítico",
-              "nativeQueryRef": "Lucro Bruto Analítico",
-              "active": true,
-              "displayName": "Lucro bruto",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
-            }
-          ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
-                  }
-                },
-                "Property": "Lucro Bruto Analítico"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
-      "categoryAxis": [
-        {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "14D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          }
-        }
-      ],
       "general": [
         {
           "properties": {
-            "responsive": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Outline'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "stepped": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "expandCompositeHierarchy": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "autoExpand": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "wordWrap": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -196,23 +240,149 @@
             }
           }
         }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
+      ],
+      "values": [
         {
           "properties": {
-            "text": {
+            "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Lucro bruto analítico por categoria (R$)'"
+                  "Value": "'Segoe UI'"
                 }
               }
             },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "valuesOnRow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "rowSubtotalsPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bottom'"
+                }
+              }
+            },
+            "perRowLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Custo por categoria · composição e impacto'"
                 }
               }
             },
@@ -226,20 +396,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "16D"
                 }
               }
             }
@@ -252,7 +409,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Todas as categorias, ordenadas por lucro bruto analítico; sem filtro Top N. Tooltips mostram receita, COGS e margem. Valores são atribuídos ao grão de item por coorte do pedido.'"
+                  "Value": "'COGS ajustado = original menos reversão vendável. Perda não vendável já está incluída no custo ajustado; não somar novamente.'"
                 }
               }
             }
@@ -266,6 +423,33 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'A perda não vendável já está incluída no custo ajustado.'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

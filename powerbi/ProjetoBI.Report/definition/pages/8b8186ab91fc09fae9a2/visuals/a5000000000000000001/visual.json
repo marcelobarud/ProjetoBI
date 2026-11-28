@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a5000000000000000001",
   "position": {
     "x": 35.265306122448976,
-    "y": 667.8367346938775,
-    "z": 4000,
-    "height": 400,
-    "width": 912,
-    "tabOrder": 9000
+    "y": 603.9183673469388,
+    "z": 6000,
+    "height": 420.9795918367347,
+    "width": 881.6326530612245,
+    "tabOrder": 7000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "DimCanal.name",
-              "nativeQueryRef": "name",
+              "nativeQueryRef": "Canal",
               "active": true,
               "displayName": "Canal"
             }
@@ -47,9 +47,9 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita após devoluções",
               "active": true,
-              "displayName": "Receita líquida",
+              "displayName": "Receita após devoluções",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
@@ -91,6 +91,13 @@
                   "Value": "16D"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -122,7 +129,48 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "1L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
                 }
               }
             }
@@ -134,17 +182,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita líquida por canal'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita por canal (R$ milhões)'"
                 }
               }
             },
@@ -158,7 +206,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             }
@@ -174,6 +222,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita após devoluções, agrupada por canal.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -184,7 +246,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Barras horizontais de receita líquida por canal, ordenadas da maior para a menor.'"
+                  "Value": "'Receita atribuída aos itens por canal, preservando possíveis valores negativos.'"
                 }
               }
             }
@@ -198,6 +260,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Filtros — fechar | Comercial — Esboço",
+  "name": "175f240b1df24097b5d4",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "9e866c7a18a0415ca246"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9730b8f29ed748e0af5a",
+    "sections": {
+      "9730b8f29ed748e0af5a": {
+        "visualContainers": {},
+        "visualContainerGroups": {
+          "9e866c7a18a0415ca246": {
+            "isHidden": true
+          }
+        }
+      }
+    }
+  }
+}

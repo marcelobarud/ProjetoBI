@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 0
+            "y": 81.119330809025428
           },
           "nodeIndex": "DimCalendario",
           "nodeLineageTag": "5278c52b-d13e-4ebd-acbb-f26b012aa16f",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 0,
-            "y": 390
+            "y": 471.11933080902543
           },
           "nodeIndex": "DimCliente",
           "nodeLineageTag": "9bd5d1e3-3991-479f-ba0c-b07c5ee6d587",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 300,
-            "y": 0
+            "y": 81.119330809025428
           },
           "nodeIndex": "DimCanal",
           "nodeLineageTag": "ffb23fac-fa49-47cb-a76e-a6a18742c15c",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 300,
-            "y": 320
+            "y": 401.11933080902543
           },
           "nodeIndex": "DimLoja",
           "nodeLineageTag": "669a4726-ee9e-42e6-b350-9e4075eec7c6",
@@ -63,7 +63,7 @@
         {
           "location": {
             "x": 600,
-            "y": 0
+            "y": 81.119330809025428
           },
           "nodeIndex": "DimProduto",
           "nodeLineageTag": "0598c8e9-978a-47e5-9052-85600bd9c597",
@@ -76,7 +76,7 @@
         {
           "location": {
             "x": 950,
-            "y": 0
+            "y": 81.119330809025428
           },
           "nodeIndex": "FatoPedidos",
           "nodeLineageTag": "efd0a0ac-dd19-409c-b92a-9e7ab450dbf1",
@@ -89,7 +89,7 @@
         {
           "location": {
             "x": 1300,
-            "y": 0
+            "y": 81.119330809025428
           },
           "nodeIndex": "FatoItensPedido",
           "nodeLineageTag": "e83360ca-57e1-43a8-b295-027ad9a5c50b",
@@ -102,7 +102,7 @@
         {
           "location": {
             "x": 1620,
-            "y": 235
+            "y": 316.11933080902543
           },
           "nodeIndex": "_Medidas",
           "nodeLineageTag": "f7c8fdce-971a-4906-847e-1e8b96afaafc",
@@ -115,7 +115,7 @@
         {
           "location": {
             "x": 1904,
-            "y": 235
+            "y": 316.11933080902543
           },
           "nodeIndex": "FatoCustoFulfillment",
           "nodeLineageTag": "5d333d48-a609-53b8-8544-c0a4c35d2792",
@@ -128,10 +128,75 @@
         {
           "location": {
             "x": 2188,
-            "y": 235
+            "y": 316.11933080902543
           },
           "nodeIndex": "FatoDevolucoes",
           "nodeLineageTag": "0dab837c-3c08-513f-9e6e-0afec6e953fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3155.6248945590678,
+            "y": 616.75988417892449
+          },
+          "nodeIndex": "DimMeioPagamento",
+          "nodeLineageTag": "5b74d3bd-a070-56c9-bbfa-f58db2ec1285",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2736.0898865400609,
+            "y": 301.78407104136
+          },
+          "nodeIndex": "DimVendedor",
+          "nodeLineageTag": "09baa2c4-e73a-5920-bc14-df3db44874c0",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2522,
+            "y": 582.23866161805086
+          },
+          "nodeIndex": "FatoCicloPedidos",
+          "nodeLineageTag": "2bf61ca5-2fe3-5748-a45c-cac50e6e9c47",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2834.8189799780025,
+            "y": -50
+          },
+          "nodeIndex": "FatoHistoricoPedidos",
+          "nodeLineageTag": "570a8d3c-4afe-53f9-a2b9-3fda368db5c5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2868.5743284657115,
+            "y": 580.70426866937419
+          },
+          "nodeIndex": "FatoPagamentos",
+          "nodeLineageTag": "7cea634f-6576-50df-896a-a93987cbf09c",
           "size": {
             "height": 300,
             "width": 234

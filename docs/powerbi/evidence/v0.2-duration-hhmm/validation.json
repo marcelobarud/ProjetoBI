@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "checks": [
+    "previous numeric measures unchanged",
+    "78 unique measure names",
+    "hh:mm presentation refs in cards and seller table",
+    "replacement comparison by channel without temporal field",
+    "visual ID/position preserved",
+    "callout 28 preserved",
+    "report JSON parseable"
+  ],
+  "format_examples": {
+    "None": null,
+    "0": "00:00",
+    "0.05": "00:03",
+    "23": "23:00",
+    "121.54": "121:32",
+    "23.999": "24:00",
+    "101.4511872519095": "101:27"
+  },
+  "rounding": "nearest minute; total accumulated hours",
+  "desktop_dax_execution": "not executed",
+  "backup": "C:\\Users\\D2\\AppData\\Local\\Temp\\projetobi-duration-hhmm-wefp6bua\\before.zip"
+}

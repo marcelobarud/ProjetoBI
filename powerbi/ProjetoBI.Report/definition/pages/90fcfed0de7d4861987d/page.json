@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "90fcfed0de7d4861987d",
+  "displayName": "Pagamentos — Operações",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F7FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'infotech-executiva-background-v02.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "infotech-executiva-background-v02.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "AlwaysVisible",
+  "visualInteractions": [
+    {
+      "source": "266f156c067c4ffbbe06",
+      "target": "f02ab5433cad41088445",
+      "type": "DataFilter"
+    },
+    {
+      "source": "266f156c067c4ffbbe06",
+      "target": "b4c9cbb40b024cc6b96f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "266f156c067c4ffbbe06",
+      "target": "80ae2c55fc1b4cd49ea4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "266f156c067c4ffbbe06",
+      "target": "47876eaa43cf477a80dc",
+      "type": "DataFilter"
+    },
+    {
+      "source": "47876eaa43cf477a80dc",
+      "target": "f02ab5433cad41088445",
+      "type": "DataFilter"
+    },
+    {
+      "source": "47876eaa43cf477a80dc",
+      "target": "b4c9cbb40b024cc6b96f",
+      "type": "DataFilter"
+    },
+    {
+      "source": "47876eaa43cf477a80dc",
+      "target": "80ae2c55fc1b4cd49ea4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "47876eaa43cf477a80dc",
+      "target": "266f156c067c4ffbbe06",
+      "type": "DataFilter"
+    }
+  ]
+}

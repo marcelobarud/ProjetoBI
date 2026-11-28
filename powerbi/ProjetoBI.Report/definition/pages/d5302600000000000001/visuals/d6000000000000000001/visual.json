@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d6000000000000000001",
   "position": {
-    "x": 36,
-    "y": 648,
-    "z": 7000,
-    "height": 396,
-    "width": 1848,
-    "tabOrder": 10000
+    "x": 440,
+    "y": 140,
+    "z": 4000,
+    "height": 440,
+    "width": 1444,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "DimProduto.category_name",
-              "nativeQueryRef": "category_name",
+              "nativeQueryRef": "Categoria",
               "active": true,
               "displayName": "Categoria"
             },
@@ -43,7 +43,7 @@
                 }
               },
               "queryRef": "DimProduto.name",
-              "nativeQueryRef": "name",
+              "nativeQueryRef": "Produto",
               "active": false,
               "displayName": "Produto"
             }
@@ -63,44 +63,10 @@
                 }
               },
               "queryRef": "_Medidas.Unidades Pedidas",
-              "nativeQueryRef": "Unidades Pedidas",
+              "nativeQueryRef": "Unidades",
               "active": true,
               "displayName": "Unidades",
               "format": "#,##0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Total de Linhas de Itens"
-                }
-              },
-              "queryRef": "_Medidas.Total de Linhas de Itens",
-              "nativeQueryRef": "Total de Linhas de Itens",
-              "active": true,
-              "displayName": "Linhas",
-              "format": "#,##0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Receita de Produtos — Antes de Devoluções (Itens)"
-                }
-              },
-              "queryRef": "_Medidas.Receita de Produtos — Antes de Devoluções (Itens)",
-              "nativeQueryRef": "Receita de Produtos — Antes de Devoluções (Itens)",
-              "active": true,
-              "displayName": "Receita antes de devoluções",
-              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
               "field": {
@@ -114,7 +80,7 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita após devoluções",
               "active": true,
               "displayName": "Receita após devoluções",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
@@ -131,7 +97,7 @@
                 }
               },
               "queryRef": "_Medidas.COGS Analítico Ajustado",
-              "nativeQueryRef": "COGS Analítico Ajustado",
+              "nativeQueryRef": "COGS ajustado",
               "active": true,
               "displayName": "COGS ajustado",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
@@ -148,7 +114,7 @@
                 }
               },
               "queryRef": "_Medidas.Lucro Bruto Analítico",
-              "nativeQueryRef": "Lucro Bruto Analítico",
+              "nativeQueryRef": "Lucro bruto",
               "active": true,
               "displayName": "Lucro bruto",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
@@ -165,31 +131,13 @@
                 }
               },
               "queryRef": "_Medidas.Margem Bruta Analítica",
-              "nativeQueryRef": "Margem Bruta Analítica",
+              "nativeQueryRef": "Margem",
               "active": true,
-              "displayName": "Margem bruta",
+              "displayName": "Margem",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
-                  }
-                },
-                "Property": "Receita Analítica Após Devoluções"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "expansionStates": [
@@ -277,6 +225,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
                 }
               }
             }
@@ -469,17 +424,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Detalhamento por categoria e produto'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Desempenho · categoria e produto'"
                 }
               }
             },
@@ -493,7 +448,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             }
@@ -506,7 +461,47 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matriz hierárquica Categoria > Produto com unidades pedidas, linhas de itens, receitas antes e após devoluções, COGS analítico ajustado, lucro bruto e margem recalculada no contexto.'"
+                  "Value": "'Hierarquia Categoria > Produto; unidades incluem todos os status. Valores financeiros recalculados por contexto, sem somar margens.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expanda as categorias para detalhar os produtos.'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

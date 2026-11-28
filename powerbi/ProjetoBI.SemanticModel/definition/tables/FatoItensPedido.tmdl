@@ -147,8 +147,8 @@ table FatoItensPedido
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 73252cb5-3c7c-5cc2-89ff-13ea8da559bb
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id

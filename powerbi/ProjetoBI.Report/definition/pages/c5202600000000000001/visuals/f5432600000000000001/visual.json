@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f5432600000000000001",
   "position": {
     "x": 24,
     "y": 96,
-    "z": 15000,
+    "z": 10000,
     "height": 136,
     "width": 1872,
-    "tabOrder": 6000
+    "tabOrder": 10000
   },
   "visualGroup": {
     "displayName": "Painel de filtros — Análise Comercial",

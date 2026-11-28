@@ -60,224 +60,80 @@
   },
   "visualInteractions": [
     {
-      "target": "b3000000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
-      "target": "b3000000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
+      "source": "b5000000000000000002",
       "target": "b3000000000000000003",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
+      "type": "DataFilter"
     },
     {
+      "source": "b5000000000000000002",
       "target": "b3000000000000000004",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
+      "type": "DataFilter"
     },
     {
-      "target": "b3100000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
-      "target": "b3100000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
+      "source": "b5000000000000000002",
       "target": "b3100000000000000003",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
+      "type": "DataFilter"
     },
     {
-      "target": "b3100000000000000004",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
-      "target": "b4000000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
-    },
-    {
+      "source": "b5000000000000000002",
       "target": "b5000000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
+      "type": "DataFilter"
     },
     {
-      "target": "b5000000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000001"
+      "source": "b5000000000000000002",
+      "target": "f0c8186e94b859138dc9",
+      "type": "DataFilter"
     },
     {
-      "target": "b3000000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
-      "target": "b3000000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
+      "source": "b5000000000000000001",
       "target": "b3000000000000000003",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
+      "type": "DataFilter"
     },
     {
+      "source": "b5000000000000000001",
       "target": "b3000000000000000004",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
+      "type": "DataFilter"
     },
     {
-      "target": "b3100000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
-      "target": "b3100000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
+      "source": "b5000000000000000001",
       "target": "b3100000000000000003",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
+      "type": "DataFilter"
     },
     {
-      "target": "b3100000000000000004",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
+      "source": "b5000000000000000001",
+      "target": "b5000000000000000002",
+      "type": "DataFilter"
     },
     {
-      "target": "b4000000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
+      "source": "b5000000000000000001",
+      "target": "f0c8186e94b859138dc9",
+      "type": "DataFilter"
     },
     {
+      "source": "f0c8186e94b859138dc9",
+      "target": "b3000000000000000003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f0c8186e94b859138dc9",
+      "target": "b3000000000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f0c8186e94b859138dc9",
+      "target": "b3100000000000000003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f0c8186e94b859138dc9",
+      "target": "b5000000000000000002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f0c8186e94b859138dc9",
       "target": "b5000000000000000001",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
-      "target": "b5000000000000000002",
-      "type": "DataFilter",
-      "source": "b4000000000000000002"
-    },
-    {
-      "target": "b3000000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3000000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3000000000000000003",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3000000000000000004",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3100000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3100000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3100000000000000003",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3100000000000000004",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b4000000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b4000000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b5000000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000001"
-    },
-    {
-      "target": "b3000000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3000000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3000000000000000003",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3000000000000000004",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3100000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3100000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3100000000000000003",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b3100000000000000004",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b4000000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b4000000000000000002",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
-    },
-    {
-      "target": "b5000000000000000001",
-      "type": "DataFilter",
-      "source": "b5000000000000000002"
+      "type": "DataFilter"
     }
-  ]
+  ],
+  "visibility": "AlwaysVisible"
 }

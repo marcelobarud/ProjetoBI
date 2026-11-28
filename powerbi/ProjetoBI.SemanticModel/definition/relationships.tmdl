@@ -84,7 +84,6 @@ relationship 2f286926-33ec-5089-bd54-60eef134cf5c
 	fromColumn: FatoDevolucoes.sales_channel_id
 	toColumn: DimCanal.sales_channel_id
 
-
 relationship 75fc54ba-eb41-54d5-8949-0ff0c91ba677
 	fromColumn: FatoPedidos.salesperson_employee_id
 	toColumn: DimVendedor.employee_id
@@ -179,3 +178,4 @@ relationship 8474e920-3ecf-58d7-b03d-f7c12b688652
 relationship 76313a85-4f1e-5080-a188-ce10886c99c2
 	fromColumn: FatoPagamentos.payment_method_id
 	toColumn: DimMeioPagamento.payment_method_id
+

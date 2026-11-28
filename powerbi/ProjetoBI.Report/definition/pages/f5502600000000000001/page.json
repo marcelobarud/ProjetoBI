@@ -57,5 +57,83 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "f5500000000000000017",
+      "target": "f5500000000000000011",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000017",
+      "target": "f5500000000000000014",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000017",
+      "target": "f5500000000000000013",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000017",
+      "target": "f5500000000000000016",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000017",
+      "target": "f5500000000000000018",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000016",
+      "target": "f5500000000000000011",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000016",
+      "target": "f5500000000000000014",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000016",
+      "target": "f5500000000000000013",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000016",
+      "target": "f5500000000000000017",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000016",
+      "target": "f5500000000000000018",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000018",
+      "target": "f5500000000000000011",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000018",
+      "target": "f5500000000000000014",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000018",
+      "target": "f5500000000000000013",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000018",
+      "target": "f5500000000000000017",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f5500000000000000018",
+      "target": "f5500000000000000016",
+      "type": "DataFilter"
+    }
+  ],
+  "visibility": "AlwaysVisible"
 }

@@ -555,16 +555,6 @@ table _Medidas
 		displayFolder: 11 | Análise Financeira Temporal
 		lineageTag: 49b6da4a-16a6-4bd9-9c8a-3ae2e983f6f1
 
-	column _Apoio
-		isHidden
-		lineageTag: 53774f27-39b1-42a1-8160-254efbc5075a
-		sourceColumn: [_Apoio]
-
-	partition _Medidas = calculated
-		mode: import
-		source = ROW ( "_Apoio", BLANK () )
-
-
 	/// Pedidos da coorte comercial, uma linha por pedido, incluindo marcos ausentes.
 	measure 'Pedidos no Histórico Comercial' = IF ( ISFILTERED ( 'DimProduto' ), BLANK (), COUNTROWS ( 'FatoCicloPedidos' ) )
 		formatString: #,0
@@ -690,3 +680,39 @@ table _Medidas
 		formatString: 0.00
 		displayFolder: 13 | Pagamentos
 		lineageTag: c17806bd-019a-587c-85f8-6313f379f9cd
+
+	column _Apoio
+		isHidden
+		lineageTag: 53774f27-39b1-42a1-8160-254efbc5075a
+		sourceColumn: [_Apoio]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW ( "_Apoio", BLANK () )
+
+
+	/// Apresentação da duração acumulada em horas:minutos, arredondada ao minuto; preserva BLANK e horas acima de 24. Base numérica: Tempo Médio até Conclusão (h).
+	measure 'Tempo Médio até Conclusão (hh:mm)' =
+			VAR HoursValue = [Tempo Médio até Conclusão (h)]
+			VAR TotalMinutes = ROUND ( HoursValue * 60, 0 )
+			RETURN
+				IF (
+					ISBLANK ( HoursValue ),
+					BLANK (),
+					FORMAT ( QUOTIENT ( TotalMinutes, 60 ), "00" ) & ":" & FORMAT ( MOD ( TotalMinutes, 60 ), "00" )
+				)
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 2cfb7a4d-e559-5653-bf03-a484097f664f
+
+	/// Apresentação da duração acumulada em horas:minutos, arredondada ao minuto; preserva BLANK e horas acima de 24. Base numérica: Tempo Mediano até Conclusão (h).
+	measure 'Tempo Mediano até Conclusão (hh:mm)' =
+			VAR HoursValue = [Tempo Mediano até Conclusão (h)]
+			VAR TotalMinutes = ROUND ( HoursValue * 60, 0 )
+			RETURN
+				IF (
+					ISBLANK ( HoursValue ),
+					BLANK (),
+					FORMAT ( QUOTIENT ( TotalMinutes, 60 ), "00" ) & ":" & FORMAT ( MOD ( TotalMinutes, 60 ), "00" )
+				)
+		displayFolder: 12 | Ciclo Comercial
+		lineageTag: 6c733222-f2b7-5b48-aa8a-bb264b950614

@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d5000000000000000002",
   "position": {
-    "x": 972,
-    "y": 284,
+    "x": 700,
+    "y": 604,
     "z": 6000,
-    "height": 340,
-    "width": 912,
-    "tabOrder": 9000
+    "height": 420,
+    "width": 1184,
+    "tabOrder": 8000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,13 +27,13 @@
                 }
               },
               "queryRef": "DimProduto.category_name",
-              "nativeQueryRef": "category_name",
+              "nativeQueryRef": "Categoria",
               "active": true,
               "displayName": "Categoria"
             }
           ]
         },
-        "Tooltips": {
+        "Size": {
           "projections": [
             {
               "field": {
@@ -47,65 +47,52 @@
                 }
               },
               "queryRef": "_Medidas.Unidades Pedidas",
-              "nativeQueryRef": "Unidades Pedidas",
+              "nativeQueryRef": "Unidades pedidas",
               "active": true,
               "displayName": "Unidades pedidas",
               "format": "#,##0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Total de Linhas de Itens"
-                }
-              },
-              "queryRef": "_Medidas.Total de Linhas de Itens",
-              "nativeQueryRef": "Total de Linhas de Itens",
-              "active": true,
-              "displayName": "Linhas de itens",
-              "format": "#,##0"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Margem Bruta Analítica"
-                }
-              },
-              "queryRef": "_Medidas.Margem Bruta Analítica",
-              "nativeQueryRef": "Margem Bruta Analítica",
-              "active": true,
-              "displayName": "Margem bruta",
-              "format": "0.00%;-0.00%;0.00%"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Participação de Unidades no Contexto de Produto"
-                }
-              },
-              "queryRef": "_Medidas.Participação de Unidades no Contexto de Produto",
-              "nativeQueryRef": "Participação de Unidades no Contexto de Produto",
-              "active": true,
-              "displayName": "Participação de unidades",
-              "format": "0.00%;-0.00%;0.00%"
             }
           ]
         },
-        "Y": {
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Receita de Produtos — Antes de Devoluções (Itens)"
+                }
+              },
+              "queryRef": "_Medidas.Receita de Produtos — Antes de Devoluções (Itens)",
+              "nativeQueryRef": "Receita antes de devoluções",
+              "active": true,
+              "displayName": "Receita antes de devoluções",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Lucro Bruto Analítico"
+                }
+              },
+              "queryRef": "_Medidas.Lucro Bruto Analítico",
+              "nativeQueryRef": "Lucro bruto",
+              "active": true,
+              "displayName": "Lucro bruto",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
+            }
+          ]
+        },
+        "X": {
           "projections": [
             {
               "field": {
@@ -119,48 +106,58 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita (R$ milhões)",
               "active": true,
-              "displayName": "Receita após devoluções",
+              "displayName": "Receita (R$ milhões)",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Margem Bruta Analítica"
+                }
+              },
+              "queryRef": "_Medidas.Margem Bruta Analítica",
+              "nativeQueryRef": "Margem bruta (%)",
+              "active": true,
+              "displayName": "Margem bruta (%)",
+              "format": "0.00%;-0.00%;0.00%"
+            }
+          ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Medidas"
-                  }
-                },
-                "Property": "Receita Analítica Após Devoluções"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
       "categoryAxis": [
         {
           "properties": {
-            "fontFamily": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "false"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "13D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
                 }
               }
             }
@@ -170,41 +167,34 @@
       "valueAxis": [
         {
           "properties": {
-            "fontFamily": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "false"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "14D"
+                  "Value": "13D"
                 }
               }
             },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
+                  "Value": "1D"
                 }
               }
             }
           }
         }
       ],
-      "general": [
+      "categoryLabels": [
         {
           "properties": {
-            "responsive": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -219,17 +209,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita após devoluções por categoria (R$)'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorias · receita × margem'"
                 }
               }
             },
@@ -243,20 +233,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "16D"
                 }
               }
             }
@@ -269,7 +246,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Categorias ordenadas por receita analítica após devoluções, sem filtro Top N; margem calculada pela medida homologada.'"
+                  "Value": "'Uma bolha por categoria; X receita após devoluções, Y margem, tamanho unidades pedidas em todos os status. Nenhum filtro de sinal ou Top N é aplicado.'"
                 }
               }
             }
@@ -283,6 +260,64 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Uma bolha por categoria · tamanho: unidades pedidas.'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
                 }
               }
             }

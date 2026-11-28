@@ -23,15 +23,10 @@ ref table DimCalendario
 ref table _Medidas
 ref table FatoDevolucoes
 ref table FatoCustoFulfillment
-
 ref table DimVendedor
-
 ref table DimMeioPagamento
-
 ref table FatoHistoricoPedidos
-
 ref table FatoCicloPedidos
-
 ref table FatoPagamentos
 
 ref cultureInfo pt-BR

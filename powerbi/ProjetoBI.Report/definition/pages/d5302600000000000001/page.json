@@ -60,73 +60,8 @@
   },
   "visualInteractions": [
     {
-      "source": "d5000000000000000001",
-      "target": "d3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000001",
-      "target": "d3000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000001",
-      "target": "d3000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000001",
-      "target": "d3000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000001",
-      "target": "d5000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000001",
-      "target": "d6000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d3000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d3000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d3000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d5000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d5000000000000000002",
-      "target": "d6000000000000000001",
-      "type": "DataFilter"
-    },
-    {
       "source": "d6000000000000000001",
       "target": "d3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "d6000000000000000001",
-      "target": "d3000000000000000002",
       "type": "DataFilter"
     },
     {
@@ -147,7 +82,58 @@
     {
       "source": "d6000000000000000001",
       "target": "d5000000000000000002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000001",
+      "target": "d3000000000000000001",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000001",
+      "target": "d3000000000000000003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000001",
+      "target": "d3000000000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000001",
+      "target": "d6000000000000000001",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000001",
+      "target": "d5000000000000000002",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000002",
+      "target": "d3000000000000000001",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000002",
+      "target": "d3000000000000000003",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000002",
+      "target": "d3000000000000000004",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000002",
+      "target": "d6000000000000000001",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d5000000000000000002",
+      "target": "d5000000000000000001",
       "type": "DataFilter"
     }
-  ]
+  ],
+  "visibility": "AlwaysVisible"
 }

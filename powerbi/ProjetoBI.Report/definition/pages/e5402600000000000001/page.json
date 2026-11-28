@@ -60,61 +60,6 @@
   },
   "visualInteractions": [
     {
-      "source": "e5100000000000000001",
-      "target": "e3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e3000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e3000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e3000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e4000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e4000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e4000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e4000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e5000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5100000000000000001",
-      "target": "e5200000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5200000000000000001",
-      "target": "e3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
       "source": "e5200000000000000001",
       "target": "e3000000000000000002",
       "type": "DataFilter"
@@ -127,26 +72,6 @@
     {
       "source": "e5200000000000000001",
       "target": "e3000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5200000000000000001",
-      "target": "e4000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5200000000000000001",
-      "target": "e4000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5200000000000000001",
-      "target": "e4000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5200000000000000001",
-      "target": "e4000000000000000004",
       "type": "DataFilter"
     },
     {
@@ -155,16 +80,6 @@
       "type": "DataFilter"
     },
     {
-      "source": "e5200000000000000001",
-      "target": "e5100000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e3000000000000000001",
-      "type": "DataFilter"
-    },
-    {
       "source": "e5000000000000000001",
       "target": "e3000000000000000002",
       "type": "DataFilter"
@@ -177,31 +92,6 @@
     {
       "source": "e5000000000000000001",
       "target": "e3000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e4000000000000000001",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e4000000000000000002",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e4000000000000000003",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e4000000000000000004",
-      "type": "DataFilter"
-    },
-    {
-      "source": "e5000000000000000001",
-      "target": "e5100000000000000001",
       "type": "DataFilter"
     },
     {
@@ -209,5 +99,6 @@
       "target": "e5200000000000000001",
       "type": "DataFilter"
     }
-  ]
+  ],
+  "visibility": "AlwaysVisible"
 }

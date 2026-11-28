@@ -1,0 +1,34 @@
+{
+  "backup": "C:\\Users\\D2\\AppData\\Local\\Temp\\projetobi-labels-ptbr-q00h7p82\\before.zip",
+  "axis_titles_hidden_in_charts": 15,
+  "data_labels_enabled_in_bar_and_column_charts": 7,
+  "translated_visuals": 2,
+  "titles_and_subtitles_reviewed": 6,
+  "display_translations": {
+    "FatoHistoricoPedidos": {
+      "draft": "Rascunho",
+      "placed": "Pedido realizado",
+      "confirmed": "Confirmado",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
+    },
+    "FatoDevolucoes": {
+      "discard": "Descarte",
+      "quarantine": "Quarentena",
+      "repair": "Reparo",
+      "sellable": "Estoque vendável"
+    }
+  },
+  "date": "2026-11-28",
+  "checks": [
+    "all 15 XY charts hide axis titles, including secondary axes",
+    "all 7 bar/column charts show data labels",
+    "display mappings one-to-one for domain codes",
+    "source partitions and previous model fields unchanged",
+    "queries unchanged except display label columns in two visuals",
+    "visual IDs/positions/filters unchanged",
+    "callout remains 28"
+  ],
+  "desktop_validation": "pending",
+  "commit_created": false
+}

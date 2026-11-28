@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e5000000000000000001",
   "position": {
-    "x": 36,
-    "y": 432,
-    "z": 10000,
-    "height": 248,
-    "width": 1848,
-    "tabOrder": 14000
+    "x": 35.265306122448976,
+    "y": 603.9183673469388,
+    "z": 5000,
+    "height": 420.9795918367347,
+    "width": 1849.2244897959183,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "DimCalendario.AnoMes",
-              "nativeQueryRef": "AnoMes",
+              "nativeQueryRef": "Mês do pedido",
               "active": true,
               "displayName": "Mês do pedido"
             }
@@ -47,9 +47,9 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita",
               "active": true,
-              "displayName": "Receita após devoluções",
+              "displayName": "Receita",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
@@ -64,7 +64,7 @@
                 }
               },
               "queryRef": "_Medidas.COGS Analítico Ajustado",
-              "nativeQueryRef": "COGS Analítico Ajustado",
+              "nativeQueryRef": "COGS ajustado",
               "active": true,
               "displayName": "COGS ajustado",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
@@ -81,13 +81,31 @@
                 }
               },
               "queryRef": "_Medidas.Lucro Bruto Analítico",
-              "nativeQueryRef": "Lucro Bruto Analítico",
+              "nativeQueryRef": "Lucro bruto",
               "active": true,
               "displayName": "Lucro bruto",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimCalendario"
+                  }
+                },
+                "Property": "AnoMes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -105,6 +123,13 @@
               "expr": {
                 "Literal": {
                   "Value": "16D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -138,7 +163,14 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "1L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -148,17 +180,24 @@
       "legend": [
         {
           "properties": {
-            "fontFamily": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "13D"
                 }
               }
             }
@@ -177,23 +216,36 @@
             }
           }
         }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita, COGS e lucro bruto por mês do pedido (R$ milhões)'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita, custo e lucro (R$ milhões)'"
                 }
               }
             },
@@ -207,7 +259,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             }
@@ -223,6 +275,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita, custo ajustado e lucro por mês do pedido.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -233,7 +299,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Evolução mensal por AnoMes do calendário comercial: receita após devoluções, COGS ajustado e lucro bruto. As três séries usam a coorte da data comercial do pedido e valores em reais; eixo em milhões.'"
+                  "Value": "'Três medidas monetárias pela coorte do pedido, sem misturar datas de movimento ou recebimento.'"
                 }
               }
             }
@@ -247,6 +313,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

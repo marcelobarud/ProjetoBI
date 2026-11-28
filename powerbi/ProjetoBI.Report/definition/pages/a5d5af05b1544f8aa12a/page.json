@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "a5d5af05b1544f8aa12a",
+  "displayName": "Comercial — Equipe e Ciclo",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F5F7FB'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'infotech-executiva-background-v02.png'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "infotech-executiva-background-v02.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fill'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "AlwaysVisible",
+  "visualInteractions": [
+    {
+      "source": "5fb4bed05ee840108d80",
+      "target": "838cdc36460a4648ac17",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fb4bed05ee840108d80",
+      "target": "a1e5a4e4e73e48f2b0fb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fb4bed05ee840108d80",
+      "target": "2be196d8332e58df964c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fb4bed05ee840108d80",
+      "target": "38134497a1ad4e029d7c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "5fb4bed05ee840108d80",
+      "target": "b7583404247f55229db0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "38134497a1ad4e029d7c",
+      "target": "838cdc36460a4648ac17",
+      "type": "DataFilter"
+    },
+    {
+      "source": "38134497a1ad4e029d7c",
+      "target": "a1e5a4e4e73e48f2b0fb",
+      "type": "DataFilter"
+    },
+    {
+      "source": "38134497a1ad4e029d7c",
+      "target": "2be196d8332e58df964c",
+      "type": "DataFilter"
+    },
+    {
+      "source": "38134497a1ad4e029d7c",
+      "target": "5fb4bed05ee840108d80",
+      "type": "DataFilter"
+    },
+    {
+      "source": "38134497a1ad4e029d7c",
+      "target": "b7583404247f55229db0",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b7583404247f55229db0",
+      "target": "838cdc36460a4648ac17",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7583404247f55229db0",
+      "target": "a1e5a4e4e73e48f2b0fb",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7583404247f55229db0",
+      "target": "2be196d8332e58df964c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7583404247f55229db0",
+      "target": "5fb4bed05ee840108d80",
+      "type": "NoFilter"
+    },
+    {
+      "source": "b7583404247f55229db0",
+      "target": "38134497a1ad4e029d7c",
+      "type": "NoFilter"
+    }
+  ]
+}

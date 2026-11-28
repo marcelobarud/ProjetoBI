@@ -4,40 +4,40 @@ table FatoCicloPedidos
 
 	column sales_order_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 61849835-d693-5b3a-8558-1544061ea92b
 		summarizeBy: none
 		sourceColumn: sales_order_id
 
 	column customer_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 055e799f-1a6c-500e-a30c-d0a4ac5cad6e
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column store_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 711d7d25-def6-50d0-8267-9e3ed074432d
 		summarizeBy: none
 		sourceColumn: store_id
 
 	column sales_channel_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: feee7167-ab51-55bc-a6d5-e0ac9cfbf3d9
 		summarizeBy: none
 		sourceColumn: sales_channel_id
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 4dc15544-cb87-57de-a0f1-619745896a5c
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id
@@ -114,3 +114,4 @@ table FatoCicloPedidos
 					data
 
 	annotation PBI_ResultType = Table
+

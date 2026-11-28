@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f5500000000000000017",
   "position": {
-    "x": 36,
-    "y": 612,
-    "z": 7000,
-    "height": 432,
-    "width": 912,
-    "tabOrder": 11000
+    "x": 440,
+    "y": 140,
+    "z": 4000,
+    "height": 440,
+    "width": 1444,
+    "tabOrder": 6000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,9 +27,47 @@
                 }
               },
               "queryRef": "DimProduto.category_name",
-              "nativeQueryRef": "category_name",
+              "nativeQueryRef": "Categoria",
               "active": true,
               "displayName": "Categoria"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Percentual de Devoluções Comerciais"
+                }
+              },
+              "queryRef": "_Medidas.Percentual de Devoluções Comerciais",
+              "nativeQueryRef": "Devoluções / receita da categoria",
+              "active": true,
+              "displayName": "Devoluções / receita da categoria",
+              "format": "0.00%;-0.00%;0.00%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Perda Non-Sellable — Data do Pedido"
+                }
+              },
+              "queryRef": "_Medidas.Perda Non-Sellable — Data do Pedido",
+              "nativeQueryRef": "Perda não vendável",
+              "active": true,
+              "displayName": "Perda não vendável",
+              "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         },
@@ -47,7 +85,7 @@
                 }
               },
               "queryRef": "_Medidas.Valor Comercial Devolvido — Data do Pedido",
-              "nativeQueryRef": "Valor Comercial Devolvido — Data do Pedido",
+              "nativeQueryRef": "Valor comercial devolvido",
               "active": true,
               "displayName": "Valor comercial devolvido",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
@@ -91,6 +129,13 @@
                   "Value": "16D"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -115,7 +160,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "1000000D"
                 }
               }
             },
@@ -123,6 +168,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1L"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -141,23 +193,57 @@
             }
           }
         }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "2L"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Valor devolvido por categoria (R$) — coorte do pedido'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Devoluções por categoria (R$ milhões)'"
                 }
               }
             },
@@ -171,7 +257,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             }
@@ -187,6 +273,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valor comercial devolvido, agrupado por categoria.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -197,7 +297,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ranking de categorias por valor comercial devolvido na coorte da data do pedido, em barras horizontais decrescentes.'"
+                  "Value": "'Valor comercial devolvido por categoria e coorte do pedido. Não representa reembolso financeiro.'"
                 }
               }
             }
@@ -211,6 +311,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

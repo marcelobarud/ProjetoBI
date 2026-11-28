@@ -39,6 +39,30 @@
         "f5502600000000000006"
       ],
       "displayName": "Fase 5.5 — Devoluções"
+    },
+    {
+      "name": "v02_comercial_esboco_9730b8f29ed748e0af5a",
+      "displayName": "Esboço — Análise Comercial",
+      "children": [
+        "e34ce6653c3d449ea049",
+        "175f240b1df24097b5d4"
+      ]
+    },
+    {
+      "name": "v02_enrichment_a5d5af05b1544f8aa12a",
+      "displayName": "Comercial — Equipe e Ciclo",
+      "children": [
+        "9066be9b0bed4730bb43",
+        "abfdbf4eb1f547419a86"
+      ]
+    },
+    {
+      "name": "v02_enrichment_90fcfed0de7d4861987d",
+      "displayName": "Pagamentos — Operações",
+      "children": [
+        "d1e85fbf722347fba0fe",
+        "f148c0d0a18f41388db2"
+      ]
     }
   ],
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json"

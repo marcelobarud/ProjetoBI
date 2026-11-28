@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a4000000000000000001",
   "position": {
-    "x": 35.275590551181104,
-    "y": 269.60629921259846,
-    "z": 3000,
-    "height": 398.1102362204725,
-    "width": 1849.448818897638,
-    "tabOrder": 8000
+    "x": 440,
+    "y": 140,
+    "z": 4000,
+    "height": 440,
+    "width": 1444,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -27,9 +27,30 @@
                 }
               },
               "queryRef": "DimCalendario.AnoMes",
-              "nativeQueryRef": "AnoMes",
+              "nativeQueryRef": "Mês do pedido",
               "active": true,
-              "displayName": "Mês"
+              "displayName": "Mês do pedido"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Pedidos Concluídos"
+                }
+              },
+              "queryRef": "_Medidas.Pedidos Concluídos",
+              "nativeQueryRef": "Pedidos concluídos",
+              "active": true,
+              "displayName": "Pedidos concluídos",
+              "format": "#,##0"
             }
           ]
         },
@@ -47,9 +68,9 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita após devoluções",
               "active": true,
-              "displayName": "Receita líquida",
+              "displayName": "Receita após devoluções",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             },
             {
@@ -64,13 +85,31 @@
                 }
               },
               "queryRef": "_Medidas.Lucro Bruto Analítico",
-              "nativeQueryRef": "Lucro Bruto Analítico",
+              "nativeQueryRef": "Lucro bruto",
               "active": true,
               "displayName": "Lucro bruto",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimCalendario"
+                  }
+                },
+                "Property": "AnoMes"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -88,6 +127,13 @@
               "expr": {
                 "Literal": {
                   "Value": "16D"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -124,6 +170,13 @@
                   "Value": "1L"
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -131,17 +184,24 @@
       "legend": [
         {
           "properties": {
-            "fontFamily": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "true"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "13D"
                 }
               }
             }
@@ -153,17 +213,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Evolução mensal de receita líquida e lucro bruto'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita e lucro · coorte mensal (R$ milhões)'"
                 }
               }
             },
@@ -177,7 +237,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "16D"
                 }
               }
             }
@@ -193,6 +253,20 @@
                   "Value": "false"
                 }
               }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita após devoluções e lucro por mês do pedido.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
             }
           }
         }
@@ -203,7 +277,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Série temporal mensal de receita líquida e lucro bruto para o período selecionado.'"
+                  "Value": "'Receita e lucro pela data comercial do pedido. Pedidos concluídos no tooltip; margem permanece em escala percentual separada.'"
                 }
               }
             }
@@ -217,6 +291,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

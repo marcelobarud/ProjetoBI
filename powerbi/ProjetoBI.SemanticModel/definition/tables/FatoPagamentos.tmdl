@@ -4,24 +4,24 @@ table FatoPagamentos
 
 	column payment_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 00f33dc1-df29-52a8-9f9e-b55cf0e6b9d5
 		summarizeBy: none
 		sourceColumn: payment_id
 
 	column sales_order_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 57010452-4c55-5b07-8084-b309e5981eb1
 		summarizeBy: none
 		sourceColumn: sales_order_id
 
 	column payment_method_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 2967afd6-6c33-5867-8812-cc6306a738c5
 		summarizeBy: none
 		sourceColumn: payment_method_id
@@ -88,32 +88,32 @@ table FatoPagamentos
 
 	column customer_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: e7cae1c9-eac7-5f72-b3c7-baf8b7c768e2
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column store_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: b0c33895-1776-5b51-aff6-3c675067a29b
 		summarizeBy: none
 		sourceColumn: store_id
 
 	column sales_channel_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: d7fc687f-edb0-5d21-acd5-3fd158f5c433
 		summarizeBy: none
 		sourceColumn: sales_channel_id
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: fd802f02-a1f7-5585-a992-0540ba297cd4
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id
@@ -137,3 +137,4 @@ table FatoPagamentos
 					typed
 
 	annotation PBI_ResultType = Table
+

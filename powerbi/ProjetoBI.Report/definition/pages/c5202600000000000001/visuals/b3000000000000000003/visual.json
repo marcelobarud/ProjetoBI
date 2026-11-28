@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "b3000000000000000003",
   "position": {
-    "x": 968,
-    "y": 128,
-    "z": 3000,
+    "x": 36,
+    "y": 140,
+    "z": 1000,
+    "width": 380,
     "height": 136,
-    "width": 450,
-    "tabOrder": 5000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "card",
@@ -77,7 +77,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "28D"
                 }
               }
             }
@@ -89,17 +89,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita antes de devoluções'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita · antes de devoluções'"
                 }
               }
             },
@@ -126,7 +126,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Produtos de pedidos completed menos descontos; exclui frete e não deduz devoluções.'"
+                  "Value": "'Receita · antes de devoluções'"
                 }
               }
             }
@@ -140,6 +140,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

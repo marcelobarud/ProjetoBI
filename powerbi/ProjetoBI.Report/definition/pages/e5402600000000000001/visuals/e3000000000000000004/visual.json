@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e3000000000000000004",
   "position": {
-    "x": 1434,
-    "y": 128,
-    "z": 5000,
+    "x": 36,
+    "y": 444,
+    "z": 3000,
     "height": 136,
-    "width": 450,
-    "tabOrder": 8000
+    "width": 380,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "_Medidas.Margem Bruta Analítica",
-              "nativeQueryRef": "Margem Bruta Analítica",
+              "nativeQueryRef": "Margem bruta",
               "active": true,
               "displayName": "Margem bruta",
               "format": "0.00%;-0.00%;0.00%"
@@ -77,7 +77,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "28D"
                 }
               }
             }
@@ -89,17 +89,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Margem bruta'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Margem bruta'"
                 }
               }
             },
@@ -126,7 +126,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Margem bruta analítica calculada pela medida homologada, pela coorte do pedido.'"
+                  "Value": "'Margem bruta'"
                 }
               }
             }
@@ -140,6 +140,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

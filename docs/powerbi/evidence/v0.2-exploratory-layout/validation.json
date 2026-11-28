@@ -1,0 +1,113 @@
+{
+  "date": "2026-11-27",
+  "branch": "projeto-bi-v0.2",
+  "pages": [
+    {
+      "page": "VisÃ£o Executiva",
+      "id": "8b8186ab91fc09fae9a2",
+      "cards": 3,
+      "analysis_types": [
+        "lineChart",
+        "barChart",
+        "scatterChart"
+      ],
+      "visuals": 17
+    },
+    {
+      "page": "AnÃ¡lise Comercial",
+      "id": "c5202600000000000001",
+      "cards": 3,
+      "analysis_types": [
+        "barChart",
+        "donutChart",
+        "scatterChart"
+      ],
+      "visuals": 17
+    },
+    {
+      "page": "Produtos e Categorias",
+      "id": "d5302600000000000001",
+      "cards": 3,
+      "analysis_types": [
+        "pivotTable",
+        "clusteredBarChart",
+        "scatterChart"
+      ],
+      "visuals": 19
+    },
+    {
+      "page": "Produtos â€” Marcas",
+      "id": "e2ded136d0614fdea804",
+      "cards": 3,
+      "analysis_types": [
+        "pivotTable",
+        "clusteredBarChart",
+        "scatterChart"
+      ],
+      "visuals": 19
+    },
+    {
+      "page": "Custos e Margens",
+      "id": "e5402600000000000001",
+      "cards": 3,
+      "analysis_types": [
+        "pivotTable",
+        "lineChart",
+        "scatterChart"
+      ],
+      "visuals": 17
+    },
+    {
+      "page": "DevoluÃ§Ãµes",
+      "id": "f5502600000000000001",
+      "cards": 3,
+      "analysis_types": [
+        "barChart",
+        "lineChart",
+        "pivotTable"
+      ],
+      "visuals": 17
+    },
+    {
+      "page": "Comercial â€” Equipe e Ciclo",
+      "id": "a5d5af05b1544f8aa12a",
+      "cards": 3,
+      "analysis_types": [
+        "pivotTable",
+        "lineChart",
+        "barChart"
+      ],
+      "visuals": 17
+    },
+    {
+      "page": "Pagamentos â€” OperaÃ§Ãµes",
+      "id": "90fcfed0de7d4861987d",
+      "cards": 3,
+      "analysis_types": [
+        "pivotTable",
+        "lineChart",
+        "pivotTable"
+      ],
+      "visuals": 17
+    }
+  ],
+  "reference_preserved": "9730b8f29ed748e0af5a",
+  "controls_preserved_by_json_comparison": 84,
+  "bookmarks_preserved": 18,
+  "page_order_and_active_page_preserved": true,
+  "checks": [
+    "three cards per updated page",
+    "analytic bounds and no overlap",
+    "radius 28",
+    "query aliases unique",
+    "existing fields and measures",
+    "interactions and bookmark references",
+    "background resource exists",
+    "reference and bookmark bytes unchanged"
+  ],
+  "desktop_rendering": "not executed; user validation pending",
+  "sql_or_model_changes": "none",
+  "backup": "C:\\Users\\D2\\AppData\\Local\\Temp\\projetobi-exploratory-layout-1_sea6on\\report-before.zip",
+  "protected_files_reference_and_semantic": 43,
+  "independent_static_review": "completed; no material findings"
+}

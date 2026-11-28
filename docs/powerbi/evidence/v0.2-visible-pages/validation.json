@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28",
+  "pages_visible": 8,
+  "navigators_checked": 8,
+  "grid": "4 columns x 2 rows",
+  "bookmarks": 16,
+  "orphan_bookmarks_removed": 2,
+  "semantic_tables": 15,
+  "measures": 78,
+  "relationships": 44,
+  "json_files_checked": 168,
+  "checks": [
+    "page index matches folders",
+    "all pages visible",
+    "navigator grid accommodates eight pages",
+    "visual fields resolve",
+    "group, interaction and bookmark references resolve",
+    "model relationship endpoints resolve"
+  ],
+  "desktop_visual_validation": "not executed in this commit task"
+}

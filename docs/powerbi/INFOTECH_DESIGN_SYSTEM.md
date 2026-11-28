@@ -4,6 +4,8 @@
 
 **Preservação de histórico:** as seções 1–18 registram a v0.2 e os retratos das fases em que foram escritos, incluindo estados “candidato” ou “pendente” corretos à época. A referência normativa consolidada atual é a seção 19; ela resolve esses estados conforme PBIR, evidências reais e testes posteriores, sem reescrever fases passadas. “Implementado” descreve PBIR; “funcionalmente validado” limita-se aos cenários identificados; “aprovado esteticamente” registra a decisão explícita do usuário.
 
+**Evolução de layout — 2026-11-27:** o usuário escolheu o estilo de Comercial — Esboço como referência para todas as telas. A seção 20 registra a nova implementação local; as descrições anteriores permanecem como histórico. A validação visual desta evolução no Desktop ainda está pendente.
+
 ## 1. Identidade
 
 | Elemento | Definição |
@@ -491,3 +493,104 @@ O enquadramento-alvo para abertura das cinco páginas é `FitToPage`, preservand
 O enquadramento-alvo para abertura das cinco páginas é `FitToPage`, preservando o canvas Full HD de 1920 × 1080. O painel de filtros recolhível começa fechado; o botão Filtros abre a camada e Fechar filtros a recolhe, preservando as seleções. A Visão Executiva permanece como página inicial. A seleção inicial acordada para o PBIX é período 04/01/2026–30/09/2026, Canal e Loja em Todos.
 
 **Status desta fase:** o candidato derivado do commit versionado foi alterado estaticamente para `FitToPage` nas cinco páginas. A configuração de grupo oculto e os bookmarks de abrir/fechar, com `suppressData=true`, já estavam no commit-base. Persistência após salvar/fechar/reabrir, enquadramento renderizado e interatividade continuam pendentes de validação no Power BI Desktop; o PBIX demonstrativo ainda não foi atualizado. Esta decisão não reescreve as medições históricas de FitToWidth das fases anteriores e não afirma responsividade universal.
+
+
+## 20. Linguagem exploratória — aplicação em 2026-11-27
+
+O usuário autorizou estender o estilo da página Comercial — Esboço às demais telas. A referência é a definição efetivamente salva no PBIP: o gráfico principal já era ticket médio por loja, a rosca agrupava pedidos por canal e a dispersão agrupava vendedores. Os textos intermediários que ainda descreviam matriz ou status não foram usados como contrato das consultas.
+
+### 20.1 Hierarquia e geometria
+
+- Canvas 1920 × 1080, FitToPage, background de imagem aprovado e paleta existente.
+- Três cards laterais: x36, largura 380, altura 136, y140/292/444. Título 13 pt; callout numérico padronizado em 28 pt para valores, contagens e percentuais (ajuste solicitado em 2026-11-28); contagens sem casas decimais.
+- Visual principal: x440, y140, 1444 × 440. Dois apoios: x36/y604, 640 × 420; x700/y604, 1184 × 420. Títulos 16 pt, superfícies brancas e raio 28 px.
+- Rodapé em x36/y1036, 1848 × 32, com contexto de datas, unidades e limitações pertinentes.
+- Cabeçalhos, monogramas, navegador, botões, grupos e segmentadores mantêm seu conteúdo e configuração. Painéis de filtros continuam como sobreposição temporária; os filtros de categoria/produto/marca permanecem nos painéis das páginas correspondentes.
+
+O padrão organiza a prioridade, sem obrigar todas as páginas a repetirem os mesmos tipos de gráfico. Não foram criados dados, medidas, metas, regras comerciais ou novos relacionamentos.
+
+### 20.2 Aplicação por tema
+
+| Página | Síntese lateral | Análise principal | Apoios |
+|---|---|---|---|
+| Visão Executiva | Receita após devoluções, lucro e margem | Evolução mensal ampliada de receita e lucro | Receita por canal; dispersão receita × margem por categoria |
+| Análise Comercial | Receita antes de devoluções, ticket e conclusão | Ticket médio por loja, conforme consulta salva no esboço | Participação de pedidos por canal; volume × ticket por vendedor |
+| Produtos e Categorias | Receita após devoluções, lucro e margem | Matriz Categoria > Produto, com unidades e quatro medidas financeiras | Top 5 SKUs; dispersão receita × margem por categoria |
+| Produtos — Marcas | Mesmos três indicadores de produto | Matriz Marca > Produto | Top 5 SKUs; dispersão receita × margem por marca |
+| Custos e Margens | COGS ajustado, lucro e margem | Componentes de custo por categoria | Evolução de receita/custo/lucro; dispersão custo × margem por canal |
+| Devoluções | Valor comercial devolvido, percentual e perda não vendável | Concentração por categoria | Evolução pela coorte do pedido; matriz Destino > SKU e impactos no custo |
+| Comercial — Equipe e Ciclo | Conclusões registradas, mediana e média de duração | Resultado e ciclo por vendedor | Média/mediana mensal; alcance dos eventos por pedidos distintos |
+| Pagamentos — Operações | Valor liquidado, operações e taxa | Resultado por meio de pagamento | Evolução pela coorte; operações e pedidos distintos por estado |
+
+As oito páginas foram atualizadas mantendo seus IDs e visibilidade. Comercial — Esboço foi preservada integralmente como referência; a ordem das abas, a página ativa e os dezoito bookmarks também foram preservados. Não se promoveu automaticamente nenhuma aba oculta ao navegador oficial.
+
+### 20.3 Regras de leitura preservadas
+
+- As análises financeiras e comerciais continuam pela coorte do pedido; não se misturam datas de recebimento/movimento para produzir tendências aparentes.
+- Os tamanhos das dispersões usam contagens de pedidos ou unidades pedidas. Unidades abrangem todos os status e não devem ser lidas como unidades concluídas. Nenhum valor financeiro negativo foi removido para caber numa bolha/rosca.
+- A participação por canal é calculada pela rosca a partir do total de pedidos. Foi retirado do Comercial oficial o tooltip de participação por status, que não correspondia à dimensão canal escolhida pelo usuário. Os títulos da loja e da dispersão foram alinhados aos campos atuais.
+- Escalas percentuais e monetárias ficam em visuais distintos. Eixos monetários com unidade de milhões têm essa indicação no título; matrizes, cards e tooltips mantêm os formatos completos.
+- A perda não vendável já compõe o custo ajustado. A matriz de custos apresenta seus componentes, sem somá-la como novo desconto no lucro.
+- Valor devolvido é comercial, não refund. A matriz de devoluções inclui a recuperação de custo vendável antes apresentada em card; produtos continuam acessíveis ao expandir o destino.
+- Contagens de pedidos nos marcos e estados financeiros não são aditivas: um pedido pode ter vários eventos/operações. Seleções de estado financeiro e evento histórico estão em NoFilter para os demais visuais, preservando denominadores e o significado das durações.
+
+### 20.4 Evidência e alcance
+
+A inspeção estática conferiu três cards nas oito páginas, limites do canvas, ausência de sobreposição entre visuais analíticos, raio 28, campos/medidas existentes, aliases de consulta únicos, referências de interações e recursos. Comparação com o snapshot confirmou o conteúdo dos 84 controles preservados; referência, índices e bookmarks permaneceram idênticos em bytes. Arquivos semânticos foram preservados durante a aplicação.
+
+Houve revisão independente somente leitura, sem achados relevantes no escopo estático. A verificação não executou DAX, SQL, refresh, renderização ou testes funcionais no Desktop. A avaliação visual/persistência permanece com o usuário, conforme combinado. Sem commit nesta etapa.
+
+Registro estruturado: `docs/powerbi/evidence/v0.2-exploratory-layout/validation.json`. Antes das alterações, foi preservado o snapshot externo temporário `C:/Users/D2/AppData/Local/Temp/projetobi-exploratory-layout-1_sea6on/report-before.zip`.
+
+
+### 20.5 Ajuste de callouts e preenchimento das tabelas — 2026-11-28
+
+Após novos ajustes manuais do usuário, os 24 cards presentes foram padronizados com callout de 28 pt. Foram alteradas somente as propriedades de tamanho do valor; títulos, unidades, precisão, posições e consultas foram preservados. A página Produtos — Marcas e a tabela de estados de pagamentos já não estavam no workspace e não foram recriadas.
+
+Nas cinco matrizes atuais, o ajuste visual considera espaços horizontais excedentes: `columnHeaders.autoSizeColumnWidth=true` e `columnHeaders.columnAdjustment=growToFit`. As colunas crescem para preencher a largura disponível, conforme a orientação oficial de autoria PBIR da Microsoft. Não foram removidas linhas, alterados campos ou substituídos valores BLANK por zero; a pergunta de esclarecimento sobre células vazias permaneceu sem resposta no momento da aplicação.
+
+Referência técnica: https://github.com/microsoft/skills-for-fabric/blob/main/skills/powerbi-report-cli/references/authoring/table.md . A comparação estrutural confirmou consultas e demais propriedades preservadas; todos os 24 cards possuem 28D e as cinco matrizes possuem a configuração de preenchimento. `git diff --check` passou. A renderização e o efeito efetivo no Desktop permanecem para validação do usuário. Nenhum refresh, acesso ao banco, alteração do modelo ou commit foi executado nesta etapa.
+
+
+### 20.6 Rótulos em português, títulos e data labels — 2026-11-28
+
+Após avaliação por screenshots, foram criados dois campos calculados de apresentação: `FatoHistoricoPedidos[event_status_label]` e `FatoDevolucoes[stock_destination_label]`. Os códigos originais e partições de origem foram preservados. O histórico mostra Rascunho, Pedido realizado, Confirmado, Concluído e Cancelado; destinos mostram Descarte, Quarentena, Reparo e Estoque vendável. Valores ausentes aparecem como Não informado; códigos desconhecidos permanecem identificáveis. Os mapeamentos dos códigos conhecidos são um-para-um e não alteram agrupamentos financeiros.
+
+Os dois visuais enviados passaram a usar esses campos. O gráfico se chama Pedidos por etapa registrada, com o subtítulo que informa que um pedido pode aparecer em várias etapas. A matriz se chama Devoluções · destino e impacto no custo, com subtítulo indicando valores em reais e expansão por SKU. A hierarquia e suas identidades passaram a referenciar o rótulo de destino, preservando o grão.
+
+A revisão também corrigiu títulos/subtítulos desatualizados do esboço comercial (ticket por loja, pedidos por canal e evolução mensal de ticket/pedidos) e da evolução financeira que passou a conter valor liquidado, pedidos e operações em duas escalas após ajustes manuais. Não foram alteradas essas consultas ou escalas.
+
+Todos os 15 gráficos cartesianos têm títulos dos eixos X/Y ocultos, incluindo os eixos secundários presentes. Rótulos dos membros, números, ticks, unidades, legendas e grades foram preservados. Sete gráficos de barras/colunas têm data labels habilitados, com precisão inteira para contagens e duas casas para valores monetários; as unidades dos rótulos acompanham o eixo de valor.
+
+A comparação estrutural confirmou posições, IDs, filtros e consultas preservados, exceto pela troca dos dois campos de apresentação. Expressões das medidas, SQL, relações e dados operacionais não foram alterados. Callouts permanecem em 28. Evidência: `docs/powerbi/evidence/v0.2-labels-ptbr/validation.json`. Validação de renderização e processamento das novas colunas calculadas no Desktop permanece pendente; nenhum refresh ou commit foi realizado.
+
+Referência de sintaxe TMDL para colunas calculadas: https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-reference-tabular-object . As opções dos eixos secundários foram conferidas no schema oficial de temas da Microsoft, `reportThemeSchema-2.159.json`.
+
+
+### 20.7 Durações hh:mm e comparação por canal — 2026-11-28
+
+A apresentação da média/mediana de conclusão nos dois cards e na matriz de vendedores passa de horas decimais para horas e minutos acumulados. Foram criadas duas medidas de apresentação, com sufixo `(hh:mm)`, que referenciam as medidas numéricas `(h)` preservadas: arredondamento ao minuto mais próximo, divisão inteira para horas e resto para minutos. Exemplos: 23 horas = 23:00; 121,54 horas = 121:32; 23,999 horas = 24:00. Valores ausentes continuam BLANK, e zero válido aparece como 00:00. Não é horário do relógio e não reinicia após 24 horas.
+
+O modelo passa a 78 medidas. As medidas numéricas continuam como base para cálculos/ordenação numérica; as novas medidas textuais servem à apresentação. Médias, medianas e totais são recalculados no contexto original, sem somar textos de duração.
+
+O visual de duração `38134497a1ad4e029d7c` foi substituído por uma matriz comparativa por Canal, sem dimensão temporal: média hh:mm, mediana hh:mm e pedidos com marco de conclusão. ID, posição, tamanho, estilo e interações foram preservados. O filtro de período continua selecionando a coorte do pedido, sem transformar o novo visual em uma série temporal. Ordenação por canal, evitando ordenação lexicográfica das durações.
+
+Validação estática: medidas anteriores preservadas, referências corretas nos cards/matriz, ausência de calendário na consulta substituta, exemplos de arredondamento/formatação conferidos por cálculo independente e JSONs parseáveis; `git diff --check` sem erros. Não houve execução DAX ou renderização no Desktop, refresh, acesso ao PostgreSQL ou commit. Evidência: `docs/powerbi/evidence/v0.2-duration-hhmm/validation.json`.
+
+
+### 20.8 Páginas visíveis e consolidação das alterações — 2026-11-28
+
+Por solicitação do usuário, todas as oito páginas existentes foram desocultadas (`AlwaysVisible`). Comercial — Esboço, Comercial — Equipe e Ciclo e Pagamentos — Operações passam a aparecer também no Page Navigator. Ordem das páginas e página ativa preservadas. Os oito navegadores usam quatro colunas e duas linhas, mantendo largura e tipografia; posição y18 e altura 72 px para acomodar os oito destinos no cabeçalho.
+
+A página Produtos — Marcas já havia sido removida manualmente. Foram eliminados seus dois bookmarks remanescentes e o grupo correspondente no índice, evitando referências órfãs. Restam dezesseis bookmarks, com referências de páginas/grupos verificadas. Nenhuma outra página foi excluída nesta etapa.
+
+A consolidação autorizada inclui os layouts e ajustes manuais acumulados, callouts 28, preenchimento horizontal das matrizes, traduções de apresentação, títulos/subtítulos, ocultação dos títulos de eixos, data labels e durações hh:mm. Inclui também a serialização nativa do modelo, diagrama e metadados linguísticos salvos pelo Desktop, anteriormente mantidos apenas localmente.
+
+Checagem desta etapa: oito páginas visíveis e oito navegadores 4×2; quinze tabelas, 78 medidas, 44 relacionamentos; consultas dos visuais referenciam campos/medidas existentes; grupos, interações e bookmarks consistentes; JSONs parseáveis e `git diff --check` sem erros. Evidência: `docs/powerbi/evidence/v0.2-visible-pages/validation.json`. A checagem é estática e não equivale a nova homologação visual/DAX pelo agente. Não houve acesso ao PostgreSQL, refresh ou publicação nesta etapa. O commit foi autorizado pelo usuário; nenhum push foi autorizado.
+
+
+### 20.9 Subtítulos em português na consolidação — 2026-11-28
+
+A correção solicitada durante a preparação do commit foi incluída: os 22 gráficos/matrizes têm subtítulo explícito em português. Onde faltava texto, foi substituída a possibilidade de geração automática com conectores como by por uma descrição curta coerente com as consultas atuais. Subtítulos já escritos foram preservados, substituindo by por por quando aplicável. As opções de ocultação explicitamente salvas pelo usuário continuam preservadas. Consultas, posições e estilos dos dados não foram alterados.
+
+Verificação: todas as definições de subtítulo têm texto explícito e nenhum contém o conector by como palavra isolada. Essa correção integra o mesmo commit autorizado de consolidação.

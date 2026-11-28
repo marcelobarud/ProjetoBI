@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f5500000000000000014",
   "position": {
-    "x": 1434,
-    "y": 128,
-    "z": 4000,
+    "x": 36,
+    "y": 292,
+    "z": 2000,
     "height": 136,
-    "width": 450,
-    "tabOrder": 8000
+    "width": 380,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "card",
@@ -27,9 +27,9 @@
                 }
               },
               "queryRef": "_Medidas.Percentual de Devoluções Comerciais",
-              "nativeQueryRef": "Percentual de Devoluções Comerciais",
+              "nativeQueryRef": "Devoluções / receita comercial",
               "active": true,
-              "displayName": "Percentual de devoluções comerciais",
+              "displayName": "Devoluções / receita comercial",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
@@ -77,7 +77,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "28D"
                 }
               }
             }
@@ -89,17 +89,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Percentual de devoluções comerciais'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Devoluções / receita comercial'"
                 }
               }
             },
@@ -126,7 +126,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valor comercial devolvido pela data do pedido dividido pela receita de produtos concluídos antes das devoluções, no contexto da coorte comercial.'"
+                  "Value": "'Devoluções / receita comercial'"
                 }
               }
             }
@@ -140,6 +140,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

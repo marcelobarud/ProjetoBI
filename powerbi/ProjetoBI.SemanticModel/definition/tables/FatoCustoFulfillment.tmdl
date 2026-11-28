@@ -203,8 +203,8 @@ table FatoCustoFulfillment
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 1d4a8bba-3baf-5b46-8f1f-6d89f6d9e74f
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id

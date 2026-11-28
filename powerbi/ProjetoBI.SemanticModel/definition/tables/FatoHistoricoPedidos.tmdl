@@ -4,16 +4,16 @@ table FatoHistoricoPedidos
 
 	column order_status_history_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 808b8554-c401-5815-8538-ad586b6c97fd
 		summarizeBy: none
 		sourceColumn: order_status_history_id
 
 	column sales_order_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 513713f2-e023-579f-b159-0978771ec980
 		summarizeBy: none
 		sourceColumn: sales_order_id
@@ -47,35 +47,41 @@ table FatoHistoricoPedidos
 
 	column customer_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: ceb4519d-3978-5c4d-99bc-73c7b9ac9102
 		summarizeBy: none
 		sourceColumn: customer_id
 
 	column store_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: ecbccff8-d347-52ba-95f9-4d7748337cf7
 		summarizeBy: none
 		sourceColumn: store_id
 
 	column sales_channel_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: da3428e0-92a8-5d26-8337-f6a53bb9795e
 		summarizeBy: none
 		sourceColumn: sales_channel_id
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: b598213d-6f97-5d69-806a-b659f49b6196
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id
+
+	/// Rótulo de apresentação em português; preserva o código operacional e valores desconhecidos.
+	column event_status_label = SWITCH ( [event_status], "draft", "Rascunho", "placed", "Pedido realizado", "confirmed", "Confirmado", "completed", "Concluído", "cancelled", "Cancelado", IF ( ISBLANK ( [event_status] ), "Não informado", [event_status] ) )
+		dataType: string
+		lineageTag: 64b7bd3a-059b-5d49-8698-c1effd6dbcd1
+		summarizeBy: none
 
 	partition FatoHistoricoPedidos = m
 		mode: import
@@ -88,3 +94,4 @@ table FatoHistoricoPedidos
 					data
 
 	annotation PBI_ResultType = Table
+

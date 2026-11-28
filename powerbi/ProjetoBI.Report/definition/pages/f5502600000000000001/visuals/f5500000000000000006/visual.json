@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f5500000000000000006",
   "position": {
     "x": 24,
     "y": 96,
-    "z": 11000,
+    "z": 10000,
     "height": 136,
     "width": 1872,
-    "tabOrder": 4000
+    "tabOrder": 9000
   },
   "visualGroup": {
     "displayName": "Painel de filtros",

@@ -319,11 +319,17 @@ table FatoDevolucoes
 
 	column salesperson_employee_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: a75ae44f-6f54-5e44-9606-bbf25723e79a
 		summarizeBy: none
 		sourceColumn: salesperson_employee_id
+
+	/// Rótulo de apresentação em português; preserva o código operacional e valores desconhecidos.
+	column stock_destination_label = SWITCH ( [stock_destination], "discard", "Descarte", "quarantine", "Quarentena", "repair", "Reparo", "sellable", "Estoque vendável", IF ( ISBLANK ( [stock_destination] ), "Não informado", [stock_destination] ) )
+		dataType: string
+		lineageTag: a561e6a1-9563-55ac-9455-762dd60947b6
+		summarizeBy: none
 
 	partition FatoDevolucoes = m
 		mode: import

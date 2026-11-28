@@ -3,11 +3,11 @@
   "name": "a3000000000000000001",
   "position": {
     "x": 36,
-    "y": 128,
-    "z": 6000,
+    "y": 140,
+    "z": 1000,
+    "width": 380,
     "height": 136,
-    "width": 450,
-    "tabOrder": 3000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "card",
@@ -27,9 +27,9 @@
                 }
               },
               "queryRef": "_Medidas.Receita Analítica Após Devoluções",
-              "nativeQueryRef": "Receita Analítica Após Devoluções",
+              "nativeQueryRef": "Receita após devoluções",
+              "displayName": "Receita após devoluções",
               "active": true,
-              "displayName": "Receita líquida",
               "format": "\"R$\" #,##0.00;-\"R$\" #,##0.00;\"R$\" 0.00"
             }
           ]
@@ -77,7 +77,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "28D"
                 }
               }
             }
@@ -89,17 +89,17 @@
       "title": [
         {
           "properties": {
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Receita líquida'"
-                }
-              }
-            },
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Receita após devoluções'"
                 }
               }
             },
@@ -126,7 +126,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Indicador de receita líquida analítica após devoluções.'"
+                  "Value": "'Receita após devoluções'"
                 }
               }
             }
@@ -140,6 +140,37 @@
               "expr": {
                 "Literal": {
                   "Value": "28D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }
