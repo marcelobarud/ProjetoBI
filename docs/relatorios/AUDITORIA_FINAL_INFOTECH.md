@@ -1,6 +1,6 @@
 # Auditoria final do InfoTech
 
-**GO condicionado.** Eixo de Devoluções, navegação interna, controles de período, Canal e Loja foram verificados. Restam a propagação de Canal e Loja, o isolamento dos filtros locais e um teste de contexto sem dados.
+**GO.** O encerramento confirmou sincronização de Canal e Loja, isolamento de Categoria e Produto, comportamento sem dados e restauração do contexto. O histórico das pendências anteriores permanece registrado abaixo.
 
 ## Git
 
@@ -64,3 +64,13 @@ O Desktop renderizou o último tick horizontal completo com fonte 12. No recorte
 Os oito destinos foram acionados pelo navegador interno com seleção e Ctrl+Enter. O destaque acompanhou cada destino. Os botões Abrir e Fechar filtros foram testados em Devoluções. Loja física e Campinas alteraram os visuais e o rodapé em seleção combinada. A limpeza devolveu ambos para Todos e esse estado sobreviveu à navegação. A data inicial foi alterada para 15/02/2026 e a final para 10/08/2026. O recorte propagou de Visão Executiva para Análise Comercial, persistiu no retorno e foi restaurado. A bateria de propagação de Canal e Loja, o isolamento de filtros locais e o cenário sem dados ficaram pendentes.
 
 Comparação semântica com 23859f2 confirmou que as 18 serializações e a preferência de página ativa não têm mudanças necessárias fora dos commits. Recursos registrados incluem tema do projeto, monograma geométrico desenhado localmente e fundo abstrato gerado para o projeto. Os recursos compartilhados são do Power BI. A licença MIT cobre o projeto, e o histórico consultado não apresenta uma licença separada para redistribuição autônoma dos recursos compartilhados.
+
+## Homologação definitiva
+
+Canal E-commerce próprio e Loja Unidade Sintética Campinas foram selecionados na Visão Executiva. Ambos chegaram selecionados em Produtos e Categorias, conforme observado nos segmentadores e no rodapé. A definição PBIR confirma os grupos compartilhados InfoTech.Canal e InfoTech.Loja nas oito páginas. A combinação retornou cartões em branco e gráficos sem pontos nas duas páginas, sem erro de renderização. A limpeza de Loja restaurou os dados do canal selecionado. A limpeza de Canal devolveu os totais gerais e propagou de volta à Visão Executiva.
+
+Categoria Acessórios e Produto Acessório Fluxo 036 alteraram os visuais e o rodapé de Produtos e Categorias. Ao navegar para Custos e Margens, os indicadores mantiveram o contexto geral. Ao retornar a Produtos, as duas seleções locais continuavam aplicadas. A limpeza recuperou o contexto inicial. Visão Executiva, Produtos e Devoluções foram conferidas no recorte de 03/01/2026 a 30/09/2026, com todos os canais e lojas e painel fechado. Não foi realizado refresh, seleção cruzada nem recaptura.
+
+A licença MIT do projeto não concede automaticamente direitos sobre recursos de terceiros. A revisão anterior identificou o tema e o monograma do projeto, o fundo criado para o relatório e os recursos compartilhados nativos do Power BI. Não foi identificado impedimento concreto à divulgação das capturas existentes ou à integração do projeto atual. Redistribuição autônoma de recursos de terceiros continua sujeita aos termos aplicáveis.
+
+Parecer GO para integração e divulgação dos artefatos existentes. Após fetch, a main remota permaneceu ancestral da candidata. Os arquivos locais preexistentes e a worktree Visual Lab foram preservados. O commit de encerramento contém apenas esta atualização documental.
