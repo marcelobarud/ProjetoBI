@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimLoja"
+                      "Entity": "FatoPedidos"
                     }
                   },
-                  "Property": "name"
+                  "Property": "store_ranking_label"
                 }
               },
-              "queryRef": "DimLoja.name",
-              "nativeQueryRef": "name",
+              "queryRef": "FatoPedidos.store_ranking_label",
+              "nativeQueryRef": "Loja",
               "active": true
             }
           ]

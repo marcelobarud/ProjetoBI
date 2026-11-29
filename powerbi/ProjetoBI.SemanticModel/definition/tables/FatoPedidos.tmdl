@@ -253,6 +253,15 @@ table FatoPedidos
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Rótulo do ranking de lojas. Só pedidos do canal e-commerce sem loja recebem o rótulo E-commerce.
+	column store_ranking_label =
+			VAR Loja = RELATED ( 'DimLoja'[name] )
+			RETURN
+				COALESCE ( Loja, IF ( ISBLANK ( [store_id] ) && [channel_type] = "ecommerce", "E-commerce", "Sem loja associada" ) )
+		dataType: string
+		lineageTag: 9046e5b1-78c7-46b8-bd03-6b9d69ae1441
+		summarizeBy: none
+
 	partition FatoPedidos = m
 		mode: import
 		source =
