@@ -707,6 +707,52 @@ table _Medidas
 		displayFolder: 12 | Ciclo Comercial
 		lineageTag: 6c733222-f2b7-5b48-aa8a-bb264b950614
 
+	/// Resumo dinâmico dos filtros de dimensões; múltiplas seleções aparecem como contagem.
+	measure 'Filtros Aplicados' =
+			VAR Datas = ALLSELECTED ( 'DimCalendario'[Data] )
+			VAR Inicio = MINX ( Datas, 'DimCalendario'[Data] )
+			VAR Fim = MAXX ( Datas, 'DimCalendario'[Data] )
+			VAR Periodo = "Período: " & IF ( ISFILTERED ( 'DimCalendario' ), IF ( ISBLANK ( Inicio ), "Sem datas", FORMAT ( Inicio, "dd/MM/yyyy" ) & " a " & FORMAT ( Fim, "dd/MM/yyyy" ) ), "Todas as datas" )
+			VAR CanalValores = ALLSELECTED ( 'DimCanal'[name] )
+			VAR CanalQuantidade = COUNTROWS ( CanalValores )
+			VAR CanalNome = COALESCE ( MAXX ( CanalValores, 'DimCanal'[name] ), "Não informado" )
+			VAR CanalResumo = SWITCH ( TRUE (), CanalQuantidade = 0, "Sem valores", CanalQuantidade = 1, IF ( LEN ( CanalNome ) > 32, LEFT ( CanalNome, 31 ) & "…", CanalNome ), FORMAT ( CanalQuantidade, "0" ) & " selecionados" )
+			VAR CanalTexto = IF ( ISFILTERED ( 'DimCanal' ), "Canal: " & CanalResumo, "Canal: Todos" )
+			VAR LojaValores = ALLSELECTED ( 'DimLoja'[name] )
+			VAR LojaQuantidade = COUNTROWS ( LojaValores )
+			VAR LojaNome = COALESCE ( MAXX ( LojaValores, 'DimLoja'[name] ), "Não informado" )
+			VAR LojaResumo = SWITCH ( TRUE (), LojaQuantidade = 0, "Sem valores", LojaQuantidade = 1, IF ( LEN ( LojaNome ) > 32, LEFT ( LojaNome, 31 ) & "…", LojaNome ), FORMAT ( LojaQuantidade, "0" ) & " selecionados" )
+			VAR LojaTexto = IF ( ISFILTERED ( 'DimLoja' ), "Loja: " & LojaResumo, "Loja: Todos" )
+			VAR CategoriaValores = ALLSELECTED ( 'DimProduto'[category_name] )
+			VAR CategoriaQuantidade = COUNTROWS ( CategoriaValores )
+			VAR CategoriaNome = COALESCE ( MAXX ( CategoriaValores, 'DimProduto'[category_name] ), "Não informado" )
+			VAR CategoriaResumo = SWITCH ( TRUE (), CategoriaQuantidade = 0, "Sem valores", CategoriaQuantidade = 1, IF ( LEN ( CategoriaNome ) > 32, LEFT ( CategoriaNome, 31 ) & "…", CategoriaNome ), FORMAT ( CategoriaQuantidade, "0" ) & " selecionados" )
+			VAR CategoriaTexto = IF ( ISFILTERED ( 'DimProduto'[category_name] ), "Categoria: " & CategoriaResumo, BLANK () )
+			VAR ProdutoValores = ALLSELECTED ( 'DimProduto'[name] )
+			VAR ProdutoQuantidade = COUNTROWS ( ProdutoValores )
+			VAR ProdutoNome = COALESCE ( MAXX ( ProdutoValores, 'DimProduto'[name] ), "Não informado" )
+			VAR ProdutoResumo = SWITCH ( TRUE (), ProdutoQuantidade = 0, "Sem valores", ProdutoQuantidade = 1, IF ( LEN ( ProdutoNome ) > 32, LEFT ( ProdutoNome, 31 ) & "…", ProdutoNome ), FORMAT ( ProdutoQuantidade, "0" ) & " selecionados" )
+			VAR ProdutoTexto = IF ( ISFILTERED ( 'DimProduto'[name] ) || ISFILTERED ( 'DimProduto'[product_id] ) || ISFILTERED ( 'DimProduto'[sku] ), "Produto: " & ProdutoResumo, BLANK () )
+			VAR MarcaValores = ALLSELECTED ( 'DimProduto'[brand_name] )
+			VAR MarcaQuantidade = COUNTROWS ( MarcaValores )
+			VAR MarcaNome = COALESCE ( MAXX ( MarcaValores, 'DimProduto'[brand_name] ), "Não informado" )
+			VAR MarcaResumo = SWITCH ( TRUE (), MarcaQuantidade = 0, "Sem valores", MarcaQuantidade = 1, IF ( LEN ( MarcaNome ) > 32, LEFT ( MarcaNome, 31 ) & "…", MarcaNome ), FORMAT ( MarcaQuantidade, "0" ) & " selecionados" )
+			VAR MarcaTexto = IF ( ISFILTERED ( 'DimProduto'[brand_name] ) || ISFILTERED ( 'DimProduto'[brand_code] ) || ISFILTERED ( 'DimProduto'[brand_id] ), "Marca: " & MarcaResumo, BLANK () )
+			VAR VendedorValores = ALLSELECTED ( 'DimVendedor'[seller_name] )
+			VAR VendedorQuantidade = COUNTROWS ( VendedorValores )
+			VAR VendedorNome = COALESCE ( MAXX ( VendedorValores, 'DimVendedor'[seller_name] ), "Não informado" )
+			VAR VendedorResumo = SWITCH ( TRUE (), VendedorQuantidade = 0, "Sem valores", VendedorQuantidade = 1, IF ( LEN ( VendedorNome ) > 32, LEFT ( VendedorNome, 31 ) & "…", VendedorNome ), FORMAT ( VendedorQuantidade, "0" ) & " selecionados" )
+			VAR VendedorTexto = IF ( ISFILTERED ( 'DimVendedor' ), "Vendedor: " & VendedorResumo, BLANK () )
+			VAR PagamentoValores = ALLSELECTED ( 'DimMeioPagamento'[method_name] )
+			VAR PagamentoQuantidade = COUNTROWS ( PagamentoValores )
+			VAR PagamentoNome = COALESCE ( MAXX ( PagamentoValores, 'DimMeioPagamento'[method_name] ), "Não informado" )
+			VAR PagamentoResumo = SWITCH ( TRUE (), PagamentoQuantidade = 0, "Sem valores", PagamentoQuantidade = 1, IF ( LEN ( PagamentoNome ) > 32, LEFT ( PagamentoNome, 31 ) & "…", PagamentoNome ), FORMAT ( PagamentoQuantidade, "0" ) & " selecionados" )
+			VAR PagamentoTexto = IF ( ISFILTERED ( 'DimMeioPagamento' ), "Pagamento: " & PagamentoResumo, BLANK () )
+			RETURN
+			    "Filtros Aplicados | " & Periodo & " | " & CanalTexto & " | " & LojaTexto & IF ( NOT ISBLANK ( CategoriaTexto ), " | " & CategoriaTexto, "" ) & IF ( NOT ISBLANK ( ProdutoTexto ), " | " & ProdutoTexto, "" ) & IF ( NOT ISBLANK ( MarcaTexto ), " | " & MarcaTexto, "" ) & IF ( NOT ISBLANK ( VendedorTexto ), " | " & VendedorTexto, "" ) & IF ( NOT ISBLANK ( PagamentoTexto ), " | " & PagamentoTexto, "" )
+		displayFolder: 14 | Contexto do Relatório
+		lineageTag: b1e4ca68-0364-4d1c-ae46-16a74772f65a
+
 	column _Apoio
 		isHidden
 		lineageTag: 53774f27-39b1-42a1-8160-254efbc5075a

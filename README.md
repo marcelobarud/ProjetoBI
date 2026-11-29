@@ -4,7 +4,7 @@
 
 > **Em desenvolvimento · Primeira demonstração · Dados 100% sintéticos**
 
-A definição do modelo na branch de desenvolvimento v0.2 foi ampliada para 15 tabelas, 78 medidas e 44 relacionamentos, com visões de equipe/ciclo comercial e pagamentos, além de marcas disponíveis no modelo. As oito páginas atuais estão visíveis no navegador do relatório. Consultas e acessos foram verificados, e as oito páginas foram capturadas no Desktop. A reconciliação final das novas métricas e a validação do último ajuste de tipos de canal permanecem pendentes. Consulte o [registro da implementação](docs/powerbi/v0.2-enrichment-implementation.md). O PBIX demonstrativo externo ainda se refere à versão anterior.
+A definição do modelo na branch de desenvolvimento v0.2 foi ampliada para 15 tabelas, 79 medidas e 44 relacionamentos, com visões de equipe/ciclo comercial e pagamentos, além de marcas disponíveis no modelo. As oito páginas atuais estão visíveis no navegador do relatório. Consultas e acessos foram verificados, e as oito páginas foram capturadas no Desktop. A renderização dos tipos de canal e dos rodapés foi conferida no Desktop; a reconciliação final das novas métricas e os testes completos de filtros permanecem pendentes. Consulte o [registro da implementação](docs/powerbi/v0.2-enrichment-implementation.md). O PBIX demonstrativo externo ainda se refere à versão anterior.
 
 O ProjetoBI demonstra como uma operação comercial pode ser modelada em PostgreSQL e explorada com Power BI, com atenção à integridade dos dados, rastreabilidade das métricas e evolução incremental do produto. O trabalho combina implementação e revisão humanas com assistência de IA; decisões, escopo e validações permanecem sob supervisão humana.
 
@@ -12,7 +12,7 @@ O ProjetoBI demonstra como uma operação comercial pode ser modelada em Postgre
 
 - Uma base operacional coerente com **41 tabelas** em PostgreSQL.
 - Um modelo semântico Power BI com **15 tabelas**: sete fatos, sete dimensões e a tabela `_Medidas`.
-- **78 medidas DAX** e 44 relacionamentos documentados.
+- **79 medidas DAX** e 44 relacionamentos documentados.
 - Dados inteiramente sintéticos, com 120.000 pedidos aceitos e período comercial de 1º de janeiro de 2023 a 30 de setembro de 2026.
 - Oito páginas analíticas voltadas a perguntas executivas, comerciais, de produto, custos, devoluções, equipe/ciclo e pagamentos.
 
@@ -24,13 +24,13 @@ As 41 tabelas operacionais e as 15 tabelas semânticas são camadas diferentes: 
 flowchart LR
   G[Gerador sintético determinístico] --> PG[(PostgreSQL 18)]
   PG --> PQ[Power Query]
-  PQ --> M[Modelo semântico Power BI<br/>15 tabelas · 78 medidas DAX]
+  PQ --> M[Modelo semântico Power BI<br/>15 tabelas · 79 medidas DAX]
   M --> R[InfoTech Intelligence<br/>8 páginas analíticas]
 ```
 
 ## Galeria
 
-Capturas das oito páginas do PBIP na branch `projeto-bi-v0.2`, feitas no Power BI Desktop em 29 de novembro de 2026. As imagens preservam os dados e filtros exibidos no relatório, com recorte apenas da interface externa do Desktop, em 978 × 550 pixels. As capturas antecedem os ajustes posteriores de layout e tipo de canal; registram o estado visual daquela captura e não substituem a homologação das métricas ou a atualização do PBIX demonstrativo.
+Capturas das oito páginas do PBIP na branch `projeto-bi-v0.2`, feitas no Power BI Desktop em 29 de novembro de 2026. As imagens preservam os dados e filtros exibidos no relatório, com recorte apenas da interface externa do Desktop, em 978 × 550 pixels. As capturas incluem os rodapés de filtros padronizados e o tipo de canal traduzido na página Comercial. Registram o estado visual exibido e não substituem a homologação das métricas ou a atualização do PBIX demonstrativo.
 
 ### Visão Executiva
 

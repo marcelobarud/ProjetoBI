@@ -642,3 +642,28 @@ Verificações estáticas executadas: 164 JSONs parseáveis, oito páginas index
 Os READMEs passaram a refletir as contagens atuais e os nomes Comercial, Equipe e Ciclo e Operações. Os documentos de fases anteriores permanecem históricos. As oito imagens do portfólio foram preservadas, mas antecedem os últimos ajustes manuais e a tradução do tipo de canal; recapturar após validação final para a publicação.
 
 Pendências antes da publicação: reabrir/aplicar o PBIP no Desktop e validar a nova coluna calculada e a rosca; conferir os últimos layouts e recapturar as páginas alteradas; concluir a reconciliação das novas métricas conforme o contrato de enriquecimento se ainda não realizada pelo usuário; regenerar e validar o PBIX demonstrativo caso faça parte da postagem. Esta revisão não executou refresh, SQL ou alteração no banco. Nenhum commit, merge, rebase ou push foi realizado; a worktree mantém as mudanças preparadas para revisão e commit autorizado.
+
+
+### 20.16 Barra de filtros no rodapé — 2026-11-29
+
+Os oito textos fixos inferiores foram substituídos por cards de contexto vinculados à medida textual `Filtros Aplicados`, na pasta `14 | Contexto do Relatório` de `_Medidas`. O modelo passa a 79 medidas. Os IDs e a ordem de tabulação dos rodapés foram preservados; os demais visuais, filtros, bookmarks e medidas de negócio não foram alterados.
+
+A barra ocupa x=36, y=1032, largura=1848 e altura=42 no canvas 1920×1080. Usa Segoe UI 16, preto #000000, fundo branco com 10% de transparência, sem título nem rótulo de categoria, com quebra de linha habilitada. Substitui o texto anterior de 11 pt.
+
+O resumo usa `ISFILTERED` para identificar filtros diretos de dimensões e `ALLSELECTED` para ler as seleções. Sempre mostra período, canal e loja; acrescenta categoria, produto, marca, vendedor e meio de pagamento quando esses recortes estão filtrados. Seleções múltiplas mostram a quantidade; nomes únicos acima de 32 caracteres são abreviados. Nulos e seleções vazias têm rótulos próprios. O período é mostrado pelos limites mínimo e máximo; uma seleção descontínua não enumera cada data. A barra descreve esses recortes de dimensões, não é um inventário de filtros internos de cada visual ou de filtros arbitrários em colunas de fatos.
+
+Validação estática executada: JSONs parseáveis, referências dos campos/DAX existentes, uma barra por página, limites verticais dentro do canvas e `git diff --check`. Compilação DAX, comportamento das interações e encaixe real do texto ainda devem ser conferidos no Desktop após aplicar/reabrir o PBIP. Sem refresh, acesso ao banco ou commit nesta alteração. As capturas do portfólio anteriores não incluem as barras.
+
+
+### 20.17 Rodapés conforme ajuste manual da página Comercial — 2026-11-29
+
+A página Comercial passou a ser a referência visual dos oito rodapés de filtros. As sete demais páginas receberam exatamente suas propriedades de formatação e geometria: x=35,096774193548384; y=1028,1290322580646; largura=1849,8064516129032; altura=47,483870967741936. Texto em Segoe UI 16, preto e itálico, fundo desativado, sem borda, título ou rótulo de categoria. As configurações de quebra de linha e responsividade seguem o estado salvo manualmente na referência, substituindo as definições da seção anterior.
+
+Foram preservados os IDs, consultas, ordem de tabulação e camadas de cada rodapé. O rodapé Comercial e os demais arquivos Power BI não foram alterados nesta replicação. Comparação estrutural confirmou equivalência da geometria/estilo dos oito rodapés; hashes SHA-256 confirmaram preservação dos demais arquivos Power BI; `git diff --check` passou. Conferência visual no Desktop pendente. Sem commit nesta etapa.
+
+
+### 20.18 Capturas com rodapés padronizados — 2026-11-29
+
+As oito páginas foram observadas no Power BI Desktop e recapturadas em `docs/portfolio/images/`, preservando os nomes existentes e o recorte 978×550 do canvas. Todos os rodapés renderizaram texto preto em itálico, com o padrão da página Comercial. A rosca Comercial exibiu Físico, E-commerce e Marketplace. As capturas mantêm o estado de filtros encontrado: período mostrado de 03/01/2026 a 30/09/2026, canal Todos e loja Todos, exceto Devoluções, cujo rodapé mostra Unidade Sintética Campinas. Não foram alteradas seleções nem executado refresh nesta captura.
+
+A observação confirma renderização no estado encontrado; não constitui teste exaustivo de interações ou reconciliação de métricas. Os PNGs foram recortados apenas para retirar a interface externa do Desktop, decodificados e conferidos. Diferenças de serialização sem alteração de conteúdo foram removidas, preservando os ajustes manuais. O conjunto de rodapés, medida contextual, documentação e capturas é consolidado no commit autorizado pelo usuário.
