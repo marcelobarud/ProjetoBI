@@ -1,0 +1,42 @@
+# Auditoria final do InfoTech
+
+**GO condicionado.** A revisão estática passou. A correção da escala em Devoluções precisa ser conferida no Desktop e as imagens de divulgação precisam refletir essa revisão. A homologação completa de filtros e casos especiais segue aberta.
+
+## Git
+
+A worktree candidata é `D:/Codex/ProjetoBI-v0.2`, branch `projeto-bi-v0.2`. HEAD inicial `6f58f92`, correção técnica `8a6df10`. Na entrada havia 19 arquivos modificados, sem staging ou novos arquivos. As alterações de visuais eram de serialização e a página inicial local passou de Comercial para Visão Executiva. Essas diferenças locais foram preservadas. Os caches `.pbi/` estão ignorados.
+
+`git fetch origin` confirmou `main` e `origin/main` em `cf561c8`, ancestral comum e ponto da tag `v0.1-demo`. A candidata iniciou oito commits à frente e zero atrás. A worktree original está em `feat/infotech-visual-lab` (`a8e1660`), com 21 commits exclusivos. Os oito commits exclusivos da candidata não incluem os protótipos HTML/PBIViz do laboratório. A diferença da candidata para a main abrange 213 arquivos na entrada, incluindo evolução do PBIP, evidências e configuração de agentes.
+
+Recomendo fast-forward após a homologação e revisão do inventário público de arquivos. Ele preserva os commits e exclui a linha experimental. Squash faz sentido se a política pública pedir um único commit ou se o inventário exigir preparar uma árvore distinta. Merge convencional faria sentido se a main divergisse. Integração seletiva é menos atraente porque páginas, modelo e bookmarks compartilham referências. Antes da integração, atualizar as referências e conferir novamente o ancestral. Comandos propostos, em checkout limpo de main: `git fetch origin`, `git switch main`, `git merge --ff-only projeto-bi-v0.2`. Em caso de divergência, reavaliar. Para reverter alterações após publicação, preferir novos commits de reversão.
+
+## Modelo e regras
+
+O processo aberto aponta para `powerbi/ProjetoBI.pbip`. Relatório PBIR, modelo TMDL em Import e PostgreSQL como origem pelo Power Query. O índice e os arquivos têm oito páginas visíveis, 136 visuais e 16 bookmarks. A revisão analisou 164 JSONs e verificou referências explícitas a colunas e medidas. O modelo tem 15 tabelas, incluindo sete dimensões, sete fatos e a tabela de medidas, 79 medidas e 44 relacionamentos. A integração de ciclo e pagamentos usa coorte pela data do pedido e permite análise por datas alternativas com relações inativas. As consultas e contratos estão documentados no registro de enriquecimento.
+
+A revisão independente conferiu os contratos e expressões. O COGS ajustado desconta reversão vendável e incorpora a perda não vendável. Valor comercial devolvido e reembolso financeiro são conceitos distintos. Ticket inclui frete e considera pedidos concluídos. A duração usa os primeiros marcos válidos por pedido. Pagamentos têm grão de operação, e o valor liquidado soma operações liquidadas antes de reembolsos. Taxas de pagamento usam operações como denominador. Essas verificações foram estáticas. Reconciliação com a base atual e medição de desempenho seguem pendentes.
+
+## Revisão visual
+
+A leitura abaixo usa as oito capturas do Desktop registradas no commit `6f58f92`. O agente Visual Designer não estava entre as instâncias existentes, e a tarefa restringiu a criação de novos agentes.
+
+| Página | Evidência e encaminhamento |
+|---|---|
+| Visão Executiva | Receita, lucro e margem legíveis. Rótulos das bolhas se sobrepõem em categorias próximas. |
+| Análise Comercial | Legenda inferior ampliou o espaço da rosca. Ranking apresenta membro em branco. |
+| Produtos e Categorias | Matriz hierárquica rola para categorias adicionais. Dispersão depende do tooltip para identificar os pontos. |
+| Custos e Margens | Matriz separa COGS original, reversão, COGS ajustado e perda. Rolagem atende ao detalhamento. |
+| Devoluções | P1: dois eixos em milhões repetiam ticks com uma casa decimal. Ajustados para duas casas no PBIR, sem alteração de medidas ou escala. Último tick da barra pode truncar. Conferir no Desktop. |
+| Comercial | Rosca exibiu Físico, E-commerce e Marketplace. Série mista identifica escala secundária no subtítulo. |
+| Equipe e Ciclo | Durações acumuladas acima de 24 horas aparecem em hh:mm. Matriz de vendedores mostra linha sem atribuição. |
+| Operações | Montantes e contagens têm escalas distintas, identificadas no subtítulo. A matriz mantém valores monetários por meio. |
+
+As abreviações nativas K e M são um refinamento P2. A alternativa de formatação localizada precisa ser testada em zoom normal antes de substituir as unidades globalmente. O membro de loja em branco é compatível com `store_id` opcional e pode reunir vendas digitais e físicas sem loja informada. O contrato não permite atribuir automaticamente o grupo a um único canal. Validar a composição antes de trocar por “Sem loja associada”. Sobreposições em dispersões e legibilidade de nomes longos são P2/P3. Nenhum P0 foi identificado na inspeção estática.
+
+## Segurança e publicação
+
+Gitleaks examinou 73 commits alcançáveis do HEAD inicial e os arquivos da worktree, sem ocorrências. A inspeção de caminhos rastreados não encontrou caches do Power BI, PBIX, arquivos .env reais ou dumps por extensão. A licença do projeto é MIT. As definições da candidata usam recursos registrados do Power BI e não incluem artefatos PBIViz/HTML do Visual Lab. A revisão não certifica licenças de todos os recursos externos nem a ausência de dados reais em todos os binários históricos. Revisar direitos de distribuição dos recursos e manter a distinção entre a licença do código e a dos materiais de terceiros.
+
+## Divulgação e homologação pendente
+
+O [índice de divulgação](../publicacao/linkedin/README.md) reúne as referências visuais e os dados verificáveis para a postagem. O próximo gate é reabrir a candidata no Desktop, comparar os eixos de Devoluções, testar navegação e filtros compartilhados e locais, validar indicadores em contextos equivalentes e recolher as oito imagens finais. As capturas existentes antecedem a correção e a página Devoluções tem filtro de loja diferente. A auditoria não executou refresh nem consultou o banco ativo.
