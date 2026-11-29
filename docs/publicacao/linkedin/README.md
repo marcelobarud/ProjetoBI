@@ -10,7 +10,7 @@ Projeto de portfólio sobre uma empresa fictícia de informática. A operação 
 
 ## Referências visuais
 
-Oito capturas reais do Desktop, com 978 × 550 px, do relatório atualizado em 76b6024 (definições visuais e semânticas em 53bea5a). Período exibido de 03/01/2026 a 30/09/2026, todos os canais e lojas, exceto Devoluções, cujo rodapé exibe Unidade Sintética Campinas. O recorte registrado preserva o estado encontrado no Desktop.
+Oito capturas reais do Desktop, com 978 × 550 px, do relatório atualizado em 76b6024 (definições visuais e semânticas em 53bea5a). Período de 03/01/2026 a 30/09/2026, todos os canais e lojas nas oito imagens. Devoluções foi recapturada após o ajuste de fonte do eixo horizontal.
 
 | Página | PNG de referência |
 |---|---|

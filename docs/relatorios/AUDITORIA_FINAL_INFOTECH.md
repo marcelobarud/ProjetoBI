@@ -1,6 +1,6 @@
 # Auditoria final do InfoTech
 
-**GO condicionado.** A revisão estática passou. A correção da escala em Devoluções precisa ser conferida no Desktop e as imagens de divulgação precisam refletir essa revisão. A homologação completa de filtros e casos especiais segue aberta.
+**GO condicionado.** Eixo de Devoluções, navegação interna, controles de período, Canal e Loja foram verificados. Restam a propagação de Canal e Loja, o isolamento dos filtros locais e um teste de contexto sem dados.
 
 ## Git
 
@@ -56,3 +56,11 @@ Depois da homologação, a partir da worktree candidata, a sequência proposta �
 As oito abas foram abertas no Desktop, cada uma com o destino correspondente destacado. Os rankings de Comercial e Análise Comercial exibiram E-commerce e Sem loja associada separadamente. Ambas exibiram receita antes de devoluções de R$ 232.724.478,46, ticket médio de R$ 8.171,63 e conclusão de 95,78%. Receita após devoluções de R$ 226.843.905,59 coincidiu entre Visão Executiva e Produtos. Lucro de R$ 52.187.165,33 e margem de 23,01% coincidiram entre Visão Executiva, Produtos e Custos. Equipe e Ciclo exibiu 28.504 conclusões registradas, mediana de 23:00 e média de 121:32. Operações exibiu 31.587 operações, 29.807 liquidações e R$ 236.792.166,71 liquidados antes de reembolsos.
 
 Os oito PNGs do portfólio foram recapturados e abertos para validar dimensões de 978 × 550. A página Devoluções mostrou ticks distintos nos valores legíveis e ainda truncou o extremo direito do eixo horizontal. O rodapé mostrou Campinas nessa página e Todos nas demais. Foram conferidos os estados visíveis dos filtros e a navegação por abas. Os testes de alteração de período, canal e loja, combinação, limpeza, sincronização, contexto vazio e botão interno de filtros seguem pendentes. Mantém-se GO condicionado.
+
+## Encerramento da rodada de homologação
+
+O Desktop renderizou o último tick horizontal completo com fonte 12. No recorte Campinas, o extremo mostrou R$ 0,07M e o total permaneceu R$ 224.497,50. Com todos os canais e lojas, o extremo mostrou R$ 1,50M e o total foi R$ 5.880.572,87. Apenas a fonte do eixo foi alterada, preservando unidades e duas casas decimais. O PNG de Devoluções foi recapturado a 978 × 550 px com o período de 03/01/2026 a 30/09/2026, painel fechado e sem seleção cruzada. Os outros sete PNGs foram preservados.
+
+Os oito destinos foram acionados pelo navegador interno com seleção e Ctrl+Enter. O destaque acompanhou cada destino. Os botões Abrir e Fechar filtros foram testados em Devoluções. Loja física e Campinas alteraram os visuais e o rodapé em seleção combinada. A limpeza devolveu ambos para Todos e esse estado sobreviveu à navegação. A data inicial foi alterada para 15/02/2026 e a final para 10/08/2026. O recorte propagou de Visão Executiva para Análise Comercial, persistiu no retorno e foi restaurado. A bateria de propagação de Canal e Loja, o isolamento de filtros locais e o cenário sem dados ficaram pendentes.
+
+Comparação semântica com 23859f2 confirmou que as 18 serializações e a preferência de página ativa não têm mudanças necessárias fora dos commits. Recursos registrados incluem tema do projeto, monograma geométrico desenhado localmente e fundo abstrato gerado para o projeto. Os recursos compartilhados são do Power BI. A licença MIT cobre o projeto, e o histórico consultado não apresenta uma licença separada para redistribuição autônoma dos recursos compartilhados.
