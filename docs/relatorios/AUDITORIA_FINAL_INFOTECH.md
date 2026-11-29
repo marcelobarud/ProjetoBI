@@ -40,3 +40,13 @@ Gitleaks examinou 73 commits alcançáveis do HEAD inicial e os arquivos da work
 ## Divulgação e homologação pendente
 
 O [índice de divulgação](../publicacao/linkedin/README.md) reúne as referências visuais e os dados verificáveis para a postagem. O próximo gate é reabrir a candidata no Desktop, comparar os eixos de Devoluções, testar navegação e filtros compartilhados e locais, validar indicadores em contextos equivalentes e recolher as oito imagens finais. As capturas existentes antecedem a correção e a página Devoluções tem filtro de loja diferente. A auditoria não executou refresh nem consultou o banco ativo.
+
+## Homologação complementar
+
+Candidata confirmada em `projeto-bi-v0.2`. Após fetch, a main remota continua em `cf561c8`, ancestral da candidata. Os 19 arquivos locais preexistentes correspondem a 18 serializações de visuais e uma preferência de página ativa. Foram preservados.
+
+A correção `53bea5a` diferencia, nos rankings de ticket de Comercial e Análise Comercial, E-commerce sem loja de outros pedidos sem loja associada. A coluna usa o canal do pedido e o nome da loja relacionada. As contagens estruturais de tabelas, medidas, páginas, visuais e bookmarks permanecem iguais. Gitleaks examinou o commit da correção sem ocorrências.
+
+O Desktop aplicou o PBIP e exibiu os dois eixos de Devoluções com duas casas decimais e sem repetição entre os ticks legíveis. O último rótulo horizontal ainda ficou truncado no enquadramento observado. O total devolvido exibido permaneceu R$ 224.497,50 na página com loja Campinas no rodapé. A nova coluna calculada acionou a mensagem de refresh manual. O refresh ficou pendente conforme a instrução da homologação. Também ficaram pendentes as capturas definitivas, a bateria de navegação e filtros e a comparação completa de indicadores. Parecer mantido em GO condicionado.
+
+Depois da homologação, a partir da worktree candidata, a sequência proposta é criar um checkout temporário com `git worktree add D:/Codex/ProjetoBI-main main`, executar `git -C D:/Codex/ProjetoBI-main merge --ff-only projeto-bi-v0.2` e, após autorização, `git -C D:/Codex/ProjetoBI-main push origin main`.

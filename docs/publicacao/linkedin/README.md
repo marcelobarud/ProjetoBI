@@ -22,3 +22,5 @@ Capturas de 978 × 550 px do Desktop, versão `6f58f92`. Período mostrado de 03
 | Comercial | [06-comercial.png](../../portfolio/images/06-comercial.png) |
 | Equipe e Ciclo | [07-equipe-ciclo.png](../../portfolio/images/07-equipe-ciclo.png) |
 | Operações | [08-operacoes.png](../../portfolio/images/08-operacoes.png) |
+
+A correção dos rankings de lojas em `53bea5a` também é posterior a estas referências. A publicação aguarda o refresh manual solicitado pelo Desktop e a recaptura em contexto uniforme.
