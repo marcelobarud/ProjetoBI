@@ -4,19 +4,19 @@
 
 > **Em desenvolvimento · Primeira demonstração · Dados 100% sintéticos**
 
-A definição do modelo na branch de desenvolvimento v0.2 foi ampliada para 15 tabelas, 78 medidas e 44 relacionamentos, com visões de equipe/ciclo comercial e pagamentos, além de marcas disponíveis no modelo. As oito páginas atuais estão visíveis no navegador do relatório. Consultas e acessos foram verificados; o carregamento e a homologação no Desktop permanecem pendentes. Consulte o [registro da implementação](docs/powerbi/v0.2-enrichment-implementation.md). As contagens da demonstração abaixo e o PBIX externo ainda se referem à versão anterior.
+A definição do modelo na branch de desenvolvimento v0.2 foi ampliada para 15 tabelas, 78 medidas e 44 relacionamentos, com visões de equipe/ciclo comercial e pagamentos, além de marcas disponíveis no modelo. As oito páginas atuais estão visíveis no navegador do relatório. Consultas e acessos foram verificados, e as oito páginas foram capturadas no Desktop. A reconciliação final das novas métricas e a validação do último ajuste de tipos de canal permanecem pendentes. Consulte o [registro da implementação](docs/powerbi/v0.2-enrichment-implementation.md). O PBIX demonstrativo externo ainda se refere à versão anterior.
 
 O ProjetoBI demonstra como uma operação comercial pode ser modelada em PostgreSQL e explorada com Power BI, com atenção à integridade dos dados, rastreabilidade das métricas e evolução incremental do produto. O trabalho combina implementação e revisão humanas com assistência de IA; decisões, escopo e validações permanecem sob supervisão humana.
 
 ## O que o projeto demonstra
 
 - Uma base operacional coerente com **41 tabelas** em PostgreSQL.
-- Um modelo semântico Power BI com **10 tabelas**: quatro fatos, cinco dimensões e a tabela `_Medidas`.
-- **55 medidas DAX** e 21 relacionamentos documentados.
+- Um modelo semântico Power BI com **15 tabelas**: sete fatos, sete dimensões e a tabela `_Medidas`.
+- **78 medidas DAX** e 44 relacionamentos documentados.
 - Dados inteiramente sintéticos, com 120.000 pedidos aceitos e período comercial de 1º de janeiro de 2023 a 30 de setembro de 2026.
-- Cinco páginas analíticas voltadas a perguntas executivas, comerciais, de produto, custos e devoluções.
+- Oito páginas analíticas voltadas a perguntas executivas, comerciais, de produto, custos, devoluções, equipe/ciclo e pagamentos.
 
-As 41 tabelas operacionais e as 10 tabelas semânticas são camadas diferentes: a primeira representa processos da operação; a segunda organiza a análise. O modelo não converte o banco operacional em um esquema estrela.
+As 41 tabelas operacionais e as 15 tabelas semânticas são camadas diferentes: a primeira representa processos da operação; a segunda organiza a análise. O modelo não converte o banco operacional em um esquema estrela.
 
 ## Arquitetura
 
@@ -24,13 +24,13 @@ As 41 tabelas operacionais e as 10 tabelas semânticas são camadas diferentes: 
 flowchart LR
   G[Gerador sintético determinístico] --> PG[(PostgreSQL 18)]
   PG --> PQ[Power Query]
-  PQ --> M[Modelo semântico Power BI<br/>10 tabelas · 55 medidas DAX]
-  M --> R[InfoTech Intelligence<br/>5 páginas analíticas]
+  PQ --> M[Modelo semântico Power BI<br/>15 tabelas · 78 medidas DAX]
+  M --> R[InfoTech Intelligence<br/>8 páginas analíticas]
 ```
 
 ## Galeria
 
-As imagens abaixo são renderizações rasterizadas das cinco páginas exportadas pelo Power BI para PDF na Fase 5.7.2, em 15 de outubro de 2026. São evidência visual derivada daquela exportação, não capturas atuais da janela do Desktop. A homologação posterior do PBIX está descrita em [Fase 5.7.2.1](docs/powerbi/phase-5.7.2.1-public-pbix-closure.md). [Abrir o PDF de origem](docs/powerbi/evidence/phase-5.7.2/pbix-exportado-powerbi.pdf).
+Capturas das oito páginas do PBIP na branch `projeto-bi-v0.2`, feitas no Power BI Desktop em 29 de novembro de 2026. As imagens preservam os dados e filtros exibidos no relatório, com recorte apenas da interface externa do Desktop, em 978 × 550 pixels. As capturas antecedem os ajustes posteriores de layout e tipo de canal; registram o estado visual daquela captura e não substituem a homologação das métricas ou a atualização do PBIX demonstrativo.
 
 ### Visão Executiva
 
@@ -61,6 +61,24 @@ Leitura de custos, lucro e margem por período e recortes comerciais.
 Análise de valores devolvidos e seus efeitos comerciais e financeiros.
 
 ![Devoluções](docs/portfolio/images/05-devolucoes.png)
+
+### Comercial
+
+Exploração de ticket por loja, pedidos por canal e evolução mensal de ticket e pedidos.
+
+![Comercial](docs/portfolio/images/06-comercial.png)
+
+### Equipe e Ciclo
+
+Resultados por vendedor, duração de conclusão por canal e etapas registradas dos pedidos.
+
+![Equipe e Ciclo](docs/portfolio/images/07-equipe-ciclo.png)
+
+### Operações
+
+Liquidações, recusas e valores por meio de pagamento e evolução das operações.
+
+![Operações](docs/portfolio/images/08-operacoes.png)
 
 ## Demonstração
 

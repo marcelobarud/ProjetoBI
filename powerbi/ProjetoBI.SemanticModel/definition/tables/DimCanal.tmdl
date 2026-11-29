@@ -61,6 +61,12 @@ table DimCanal
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Tipo de canal para apresentação; preserva o código operacional.
+	column channel_type_label = SWITCH ( [channel_type], "physical", "Físico", "ecommerce", "E-commerce", "marketplace", "Marketplace", IF ( ISBLANK ( [channel_type] ), "Não informado", [channel_type] ) )
+		dataType: string
+		lineageTag: 70532782-dc3e-4398-90f5-80f303bde444
+		summarizeBy: none
+
 	partition DimCanal = m
 		mode: import
 		source =

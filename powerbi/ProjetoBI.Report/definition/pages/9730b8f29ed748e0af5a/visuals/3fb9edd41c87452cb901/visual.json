@@ -23,33 +23,12 @@
                       "Entity": "DimCanal"
                     }
                   },
-                  "Property": "name"
+                  "Property": "channel_type_label"
                 }
               },
-              "queryRef": "DimCanal.name",
-              "nativeQueryRef": "name",
+              "queryRef": "DimCanal.channel_type_label",
+              "nativeQueryRef": "Tipo de canal",
               "active": true
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Participação de Pedidos por Status"
-                }
-              },
-              "queryRef": "_Medidas.Participação de Pedidos por Status",
-              "nativeQueryRef": "Participação de Pedidos por Status",
-              "active": true,
-              "displayName": "Participação do status",
-              "format": "0.0%;-0.0%;0.0%"
             }
           ]
         },
@@ -108,7 +87,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'Right'"
+                  "Value": "'Bottom'"
                 }
               }
             },
@@ -116,6 +95,26 @@
               "expr": {
                 "Literal": {
                   "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "labelStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Percent of total'"
                 }
               }
             }
@@ -137,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pedidos por canal'"
+                  "Value": "'Pedidos por tipo de canal'"
                 }
               }
             },
@@ -164,7 +163,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total de pedidos por canal no período da coorte comercial; não é composição por status.'"
+                  "Value": "'Total de pedidos por tipo de canal no período da coorte comercial; não é composição por status.'"
                 }
               }
             }
@@ -228,7 +227,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Distribuição entre canais · todos os status.'"
+                  "Value": "'Distribuição por tipo de canal · todos os status.'"
                 }
               }
             },
