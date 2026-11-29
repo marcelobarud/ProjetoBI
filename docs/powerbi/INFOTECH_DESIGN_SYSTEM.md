@@ -622,3 +622,10 @@ A comparação estrutural confirmou esse limite de alteração, com arquivos ext
 ### 20.13 Abreviação dos rótulos monetários — 2026-11-28
 
 Por solicitação do usuário, os seis gráficos de barras/colunas com medidas monetárias passam a usar unidades automáticas nos data labels (`labelDisplayUnits=0D`), mantendo duas casas decimais. As contagens continuam sem abreviação (`1D`) e sem casas decimais. Fonte, fundo, posição externa, escalas dos eixos e consultas foram preservados. A comparação estrutural confirmou alteração somente nas propriedades de unidades/precisão dos labels monetários; `git diff --check` passou. Sem commit nesta etapa; renderização pendente de conferência no Desktop.
+
+
+### 20.14 Padronização dos eixos — 2026-11-29
+
+Os rótulos dos eixos categóricos e de valores de todos os gráficos cartesianos atuais foram padronizados em Segoe UI, tamanho16. Os eixos secundários existentes também usam tamanho16. Os títulos dos eixos permanecem ocultos. Para evitar redução automática da fonte pelo visual, `general.responsive=false` foi explicitado, seguindo o procedimento já documentado na composição comercial.
+
+Foram preservadas escalas, unidades, precisão, consultas, data labels e posições. Roscas e tabelas não receberam propriedades de eixos. Comparação estrutural confirmou que apenas propriedades dos eixos e responsividade foram alteradas; demais arquivos foram preservados por SHA-256. `git diff --check` passou. A renderização efetiva continua para conferência no Desktop. Sem refresh, acesso ao banco ou commit nesta etapa.

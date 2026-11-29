@@ -3,10 +3,10 @@
   "name": "a6000000000000000001",
   "position": {
     "x": 960.9795918367347,
-    "y": 603.91836734693879,
+    "y": 603.9183673469388,
     "z": 7000,
     "height": 420.9795918367347,
-    "width": 923.51020408163265,
+    "width": 923.5102040816327,
     "tabOrder": 8000
   },
   "visual": {
@@ -150,7 +150,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -158,6 +158,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1000000D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -177,7 +184,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -185,6 +192,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -205,6 +219,19 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "responsive": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
